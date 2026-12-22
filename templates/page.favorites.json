@@ -2,10 +2,19 @@
   "sections": {
     "main": {
       "type": "main-favorites",
-      "settings": {}
+      "settings": {
+        "second_link": "/pages/lookbook"
+      }
+    },
+    "more": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Вам може сподобатися"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "more"
   ]
 }

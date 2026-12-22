@@ -1,4 +1,9 @@
-{%- assign list = section.settings.collection -%}
+{%- liquid
+  assign list = section.settings.collection
+  if list == blank or list.products.size == 0
+    assign list = collections.all
+  endif
+-%}
 <section class="w sec">
   <div class="hd">
     <h2 class="h2">{{ section.settings.title | escape }}</h2>
@@ -24,7 +29,7 @@
   "name": "Товари з колекції",
   "settings": [
     { "type": "text", "id": "title", "label": "Заголовок", "default": "Бестселери" },
-    { "type": "collection", "id": "collection", "label": "Колекція", "info": "Доки колекцію не вибрано, видно заготовки." },
+    { "type": "collection", "id": "collection", "label": "Колекція", "info": "Якщо порожньо, показуємо товари з усього каталогу." },
     { "type": "range", "id": "limit", "label": "Скільки товарів", "min": 4, "max": 12, "step": 4, "default": 4 },
     { "type": "text", "id": "link_label", "label": "Текст посилання", "default": "Дивитись усі" }
   ],

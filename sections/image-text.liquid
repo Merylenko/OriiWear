@@ -1,0 +1,85 @@
+<section class="w {% if section.settings.first %}itf{% else %}sec{% endif %}">
+  {%- if section.settings.first %}{% render 'breadcrumbs', title: page.title, plain: true %}{% endif -%}
+  <div class="g2 itx{% if section.settings.side == 'right' %} rt{% endif %}">
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'ph', widths: '400, 700, 1000, 1400', sizes: '(max-width: 860px) 100vw, 620px' }}
+    {%- else -%}
+      <span class="slot">{{ 'general.photo' | t }}</span>
+    {%- endif -%}
+    <div class="col g24">
+      {%- if section.settings.first %}<h1 class="h1 big1">{{ section.settings.title | escape }}</h1>{% else %}<h2 class="h2">{{ section.settings.title | escape }}</h2>{% endif -%}
+      {%- if section.settings.text != blank %}<div class="{% if section.settings.first %}lead {% endif %}rte">{{ section.settings.text }}</div>{% endif -%}
+      {%- if section.settings.button != blank and section.settings.link != blank -%}
+        <div><a class="btn{% unless section.settings.first %} o{% endunless %}" href="{{ section.settings.link }}">{{ section.settings.button | escape }}{% if section.settings.first %} {% render 'icon', name: 'arr', px: 18 %}{% endif %}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Фото й текст",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Фото"
+    },
+    {
+      "type": "select",
+      "id": "side",
+      "label": "Фото",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Ліворуч"
+        },
+        {
+          "value": "right",
+          "label": "Праворуч"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Матеріали й вишивка"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Текст"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Текст кнопки"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Посилання"
+    },
+    {
+      "type": "checkbox",
+      "id": "first",
+      "label": "Це перший блок сторінки",
+      "default": false,
+      "info": "Додає крихти й робить заголовок головним."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Фото й текст"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

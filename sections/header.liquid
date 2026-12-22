@@ -1,4 +1,3 @@
-{%- assign cart_label = 'cart.label' | t: count: cart.item_count -%}
 <header class="hdr">
   <button class="ic brg" type="button" data-menu-open aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
   <a class="logo" href="{{ routes.root_url }}">{{ settings.logo_text | default: shop.name | escape }}</a>
@@ -12,13 +11,13 @@
     {%- endfor -%}
   </nav>
   <div class="acts">
-    <a class="ic" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    <a class="ic" href="{{ routes.search_url }}" role="button" data-mega="mega-search" aria-expanded="false" aria-controls="mega-search" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
     {%- if settings.favorites and settings.favorites_page != blank -%}
       <a class="ic hf" href="{{ settings.favorites_page.url }}" aria-label="{{ 'general.favorites' | t }}">{% render 'icon', name: 'heart' %}<span class="cnt" data-fav-count hidden></span></a>
     {%- endif -%}
-    <a class="ic" href="{{ routes.cart_url }}" aria-label="{{ cart_label }}">
+    <a class="ic" href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'cart.title' | t }}">
       {%- render 'icon', name: 'bag' -%}
-      {%- if cart.item_count > 0 %}<span class="cnt" aria-hidden="true">{{ cart.item_count }}</span>{% endif -%}
+      <span class="cnt" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
     </a>
   </div>
 </header>
@@ -72,6 +71,16 @@
     </div>
   {%- endif -%}
 {%- endfor -%}
+<div class="mega msr" id="mega-search" hidden>
+  {% render 'search-field', suggest: true %}
+  {%- if section.settings.popular.links.size > 0 -%}
+    <div data-suggest-popular>
+      <p class="s mut sgt">{{ 'search.popular' | t }}</p>
+      <div class="chips">{% for link in section.settings.popular.links %}<a class="chip" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div>
+    </div>
+  {%- endif -%}
+  <div data-suggest="{{ routes.predictive_search_url }}"></div>
+</div>
 <div class="mdim" data-mega-dim hidden></div>
 
 <dialog class="mm" data-menu aria-label="{{ 'general.menu' | t }}">
@@ -120,7 +129,8 @@
   "class": "hdr-sec",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Головне меню", "default": "main-menu", "info": "Пункти з підпунктами відкривають випадне меню." },
-    { "type": "link_list", "id": "mobile_menu", "label": "Додаткові посилання в мобільному меню" }
+    { "type": "link_list", "id": "mobile_menu", "label": "Додаткові посилання в мобільному меню" },
+    { "type": "link_list", "id": "popular", "label": "Популярні запити в пошуку" }
   ],
   "blocks": [
     { "type": "promo", "name": "Картинка в меню", "settings": [

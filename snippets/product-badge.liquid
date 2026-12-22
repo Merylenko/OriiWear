@@ -1,0 +1,23 @@
+{%- comment -%}
+  Бейдж товару: немає в наявності, знижка, текст із метаполя custom.badge або «Під замовлення».
+  Параметри: product, variant (якщо треба знижку вибраного варіанта)
+{%- endcomment -%}
+{%- liquid
+  assign item = variant | default: product
+  assign text = product.metafields.custom.badge.value
+  assign kind = ''
+  if text == blank and product.metafields.custom.made_to_order.value
+    assign text = 'product.made_to_order' | t
+  endif
+  if product.available == false
+    assign text = 'product.sold_out' | t
+    assign kind = 'out'
+  elsif item.compare_at_price > item.price
+    assign off = item.compare_at_price | minus: item.price | times: 100 | divided_by: item.compare_at_price | floor
+    if off > 0
+      assign text = '−' | append: off | append: ' %'
+      assign kind = 'sale'
+    endif
+  endif
+-%}
+{%- if text != blank %}<span class="bdg {{ kind }}">{{ text | escape }}</span>{% endif -%}

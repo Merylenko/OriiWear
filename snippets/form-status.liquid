@@ -1,0 +1,6 @@
+{%- comment -%} Повідомлення після надсилання форми. Параметри: form, success {%- endcomment -%}
+{%- if form.posted_successfully? -%}
+  <div class="okm" role="status">{% render 'icon', name: 'check' %}<p>{{ success }}</p></div>
+{%- elsif form.errors -%}
+  <div class="al" role="alert">{% render 'icon', name: 'warn' %}<div><p class="b">{{ 'forms.error' | t }}</p>{{ form.errors | default_errors }}</div></div>
+{%- endif -%}

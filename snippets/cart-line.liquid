@@ -1,0 +1,37 @@
+{%- comment -%} Рядок кошика. Параметри: item, scope (префікс id, бо рядок буває і в шухляді, і на сторінці) {%- endcomment -%}
+{%- liquid
+  assign compare = item.variant.compare_at_price | times: item.quantity
+  if compare < item.original_line_price
+    assign compare = item.original_line_price
+  endif
+-%}
+<li class="li" data-line="{{ item.key }}">
+  <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image %}{% render 'product-image', image: item.image, loading: 'lazy', class: 'lim', widths: '112, 224, 336', sizes: '112px', alt: '' %}{% else %}<span class="slot lim"></span>{% endif -%}
+  </a>
+  <div class="col g8 lic">
+    <div class="row sb top0">
+      <div>
+        <a class="lit" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant %}<p class="s mut">{{ item.variant.title | replace: ' / ', ' · ' | escape }}</p>{% endunless -%}
+        {%- for property in item.properties -%}
+          {%- assign hidden = property.first | slice: 0 -%}
+          {%- if property.last != blank and hidden != '_' %}<p class="s mut">{{ property.first | escape }}: {{ property.last | escape }}</p>{% endif -%}
+        {%- endfor -%}
+        {%- for discount in item.line_level_discount_allocations %}<p class="s red">{{ discount.discount_application.title | escape }}</p>{% endfor -%}
+      </div>
+      <div class="lip">
+        <span class="vh">{{ 'product.price' | t }}</span><b>{{ item.final_line_price | money_without_trailing_zeros }}</b>
+        {%- if compare > item.final_line_price %}<br><span class="vh">{{ 'product.old_price' | t }}</span><s class="old s">{{ compare | money_without_trailing_zeros }}</s>{% endif -%}
+      </div>
+    </div>
+    <div class="row sb">
+      <div class="qty">
+        <button id="{{ scope }}-less-{{ item.index }}" type="button" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.less' | t: title: item.product.title | escape }}">−</button>
+        <span aria-label="{{ 'cart.quantity' | t }}">{{ item.quantity }}</span>
+        <button id="{{ scope }}-more-{{ item.index }}" type="button" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.more' | t: title: item.product.title | escape }}">+</button>
+      </div>
+      <a class="ic" href="{{ item.url_to_remove }}" data-qty="0" aria-label="{{ 'cart.remove' | t }}: {{ item.product.title | escape }}">{% render 'icon', name: 'trash', px: 20 %}</a>
+    </div>
+  </div>
+</li>

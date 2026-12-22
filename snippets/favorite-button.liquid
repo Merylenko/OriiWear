@@ -1,0 +1,5 @@
+{%- comment -%} Сердечко «Обране». Параметри: product, class {%- endcomment -%}
+<button class="fav {{ class }}" type="button" data-fav="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'product.fav_add' | t: title: product.title | escape }}">
+  <img src="{{ 'heart-off.svg' | asset_url }}" alt="" width="24" height="22" loading="lazy">
+  <img src="{{ 'heart-on.svg' | asset_url }}" alt="" width="24" height="22" loading="lazy">
+</button>

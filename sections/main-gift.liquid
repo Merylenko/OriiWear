@@ -1,0 +1,76 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="w" data-product data-section="{{ section.id }}" data-url="{{ product.url }}">
+  {% render 'breadcrumbs', title: product.title %}
+  <div class="g2 gfw">
+    <div class="col g24">
+      <div class="gc" data-part="gift">
+        <img src="{{ 'orn-tulip.svg' | asset_url }}" alt="" width="200" height="300">
+        <span class="logo">{{ settings.logo_text | default: shop.name | escape }}</span>
+        <div><p class="s">{{ 'gift_card.title' | t }}</p><p class="h1">{{ current.price | money_without_trailing_zeros }}</p></div>
+      </div>
+      <div class="gfl rte">{{ section.settings.points }}</div>
+    </div>
+    <div class="col g24">
+      <div class="col g12"><h1 class="h1 pti">{{ product.title | escape }}</h1><div class="mut rte">{{ product.description }}</div></div>
+      {%- form 'product', product, class: 'col g24', data-add-form: '' -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="fgr" data-part="options">
+            <legend>{{ 'gift_card.amount' | t }}</legend>
+            <div class="chips">
+              {%- for value in option.values -%}
+                <label class="tl"><input id="opt-1-{{ forloop.index }}" type="radio" name="option-1" value="{{ value | escape }}" data-option="1"{% if option.selected_value == value.name %} checked{% endif %}><span class="chip">{{ value | escape }}</span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+        <script type="application/json" data-variants>[{% for variant in product.variants %}{"id":{{ variant.id }},"options":{{ variant.options | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+        <fieldset class="fgr" data-gift>
+          <legend>{{ 'gift_card.whom' | t }}</legend>
+          <div class="chips">
+            <label class="tl"><input type="radio" name="gift-to" value="self" checked><span class="chip">{{ 'gift_card.self' | t }}</span></label>
+            <label class="tl"><input type="radio" name="gift-to" value="recipient"><span class="chip">{{ 'gift_card.recipient' | t }}</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fgr col" data-gift-fields disabled hidden>
+          <input type="hidden" name="properties[__shopify_send_gift_card_to_recipient]" value="on">
+          <input type="hidden" name="properties[__shopify_offset]" value="" data-gift-offset>
+          <div class="g2 two">
+            <label class="fld">{{ 'gift_card.name' | t }}<input type="text" name="properties[Recipient name]" maxlength="255"></label>
+            <label class="fld">{{ 'gift_card.email' | t }}<input type="email" name="properties[Recipient email]" required></label>
+          </div>
+          <label class="fld">{{ 'gift_card.message' | t }}<textarea name="properties[Message]" maxlength="200" placeholder="{{ 'gift_card.message_hint' | t }}"></textarea></label>
+          <label class="fld">{{ 'gift_card.send_on' | t }}<input type="date" name="properties[Send on]" data-gift-date><span class="xs mut">{{ 'gift_card.send_hint' | t }}</span></label>
+        </fieldset>
+        <div data-part="buy" class="col">
+          <input type="hidden" name="id" value="{{ current.id }}">
+          <div class="buy"><span class="big">{{ current.price | money_without_trailing_zeros }}</span><button class="btn l" type="submit" name="add"{% unless current.available %} disabled{% endunless %}>{{ 'product.add' | t }}</button></div>
+          <p class="al" role="alert" data-form-error hidden></p>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <section class="sec">
+      <h2 class="h2">{{ section.settings.faq_title | escape }}</h2>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- assign first = forloop.first -%}
+          {%- assign question = block.settings.title | escape -%}
+          {% render 'accordion', title: question, content: block.settings.text, open: first %}
+        </div>
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
+</div>
+<script src="{{ 'product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Подарунковий сертифікат",
+  "settings": [
+    { "type": "richtext", "id": "points", "label": "Коротко про умови", "default": "<ul><li>Надішлемо на email одразу після оплати</li><li>Залишок суми зберігається для наступної покупки</li></ul>" },
+    { "type": "text", "id": "faq_title", "label": "Заголовок питань", "default": "Питання про сертифікат" }
+  ],
+  "blocks": [ { "type": "question", "name": "Питання", "settings": [ { "type": "text", "id": "title", "label": "Питання" }, { "type": "richtext", "id": "text", "label": "Відповідь" } ] } ]
+}
+{% endschema %}

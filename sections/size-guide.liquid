@@ -1,0 +1,57 @@
+<div class="w">
+  <div class="g2 szg">
+    <div class="sand"><svg viewBox="0 0 400 380" role="img" aria-label="{{ 'sizes.figure' | t }}" fill="none" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"><path d="M160 40c10 16 70 16 80 0l34 12 88 210-36 16-62-138v180H136V140L74 278l-36-16 88-210z" fill="#FFFFFF"></path><path d="M200 52v84" stroke="#812800"></path><path d="M190 60l10 10 10-10M190 80l10 10 10-10M190 100l10 10 10-10M190 120l10 10 10-10M353 241l-36 17M345 221l-36 17M47 241l36 17M55 221l36 17M302 119l-34 17M98 119l34 17" stroke="#812800" stroke-width="2.500"></path><path d="M136 158h128M136 222h128M136 296h128M291 47l88 210" stroke="#812800" stroke-dasharray="5 5"></path><g fill="#812800" stroke="none"><circle cx="136" cy="158" r="13"></circle><circle cx="136" cy="222" r="13"></circle><circle cx="136" cy="296" r="13"></circle><circle cx="335" cy="152" r="13"></circle></g><g fill="#FAF7F2" stroke="none" font-size="14" font-weight="600" text-anchor="middle" font-family="Inter, sans-serif"><text x="136" y="163">1</text><text x="136" y="227">2</text><text x="136" y="301">3</text><text x="335" y="157">4</text></g></svg></div>
+    <div class="col g24">
+      <h2 class="h2">{{ 'sizes.how' | t }}</h2>
+      <ol class="col g24">
+        {%- assign marks = 'chest,waist,hips,sleeve' | split: ',' -%}
+        {%- for mark in marks -%}
+          {%- assign name_key = 'sizes.marks.' | append: mark -%}
+          {%- assign hint_key = 'sizes.hints.' | append: mark -%}
+          <li class="row top0"><span class="dot nm">{{ forloop.index }}</span><div><p class="b">{{ name_key | t }}</p><p class="s mut">{{ hint_key | t }}</p></div></li>
+        {%- endfor -%}
+      </ol>
+      <p class="s mut">{{ section.settings.note | escape }}</p>
+    </div>
+  </div>
+  <div class="col dcs">
+    {%- assign charts = 'women,men,kids' | split: ',' -%}
+    {%- for chart in charts -%}
+      {%- assign setting_key = 'sizes_' | append: chart -%}
+      {%- assign title_key = 'sizes.charts.' | append: chart -%}
+      {%- assign chart_title = title_key | t -%}
+      {%- if settings[setting_key] != blank -%}
+        <section class="col"><h2 class="h2">{{ chart_title }}</h2>{% render 'size-table', text: settings[setting_key], label: chart_title %}</section>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Таблиця розмірів",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Самі таблиці редагуються в налаштуваннях теми, розділ «Таблиці розмірів»."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Порада",
+      "default": "Між двома розмірами? Для вільного крою беріть менший, для прилеглого більший."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Таблиця розмірів"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

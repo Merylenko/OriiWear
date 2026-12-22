@@ -1,0 +1,107 @@
+<div class="w">
+  <ul class="g4 k1 ccs">
+    {%- if settings.instagram != blank or settings.telegram != blank -%}
+      <li class="card col g12"><span class="dot red">{% render 'icon', name: 'chat' %}</span><h2 class="h3">{{ 'contact.messengers' | t }}</h2><p class="b">{{ settings.instagram | default: settings.telegram | split: '/' | last | escape }}</p><p class="s mut">{{ section.settings.chat_note | escape }}</p><div class="row wrap g8">{% if settings.telegram != blank %}<a class="btn o" href="{{ settings.telegram }}">Telegram</a>{% endif %}{% if settings.instagram != blank %}<a class="btn o" href="{{ settings.instagram }}">Instagram</a>{% endif %}</div></li>
+    {%- endif -%}
+    {%- if settings.phone != blank -%}
+      <li class="card col g12"><span class="dot gr">{% render 'icon', name: 'phone' %}</span><h2 class="h3">{{ 'contact.phone' | t }}</h2><p class="b">{{ settings.phone | escape }}</p><p class="s mut">{{ section.settings.phone_note | escape }}</p><div class="row wrap g8"><a class="btn o" href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ 'contact.call' | t }}</a></div></li>
+    {%- endif -%}
+    {%- if settings.email != blank -%}
+      <li class="card col g12"><span class="dot cr">{% render 'icon', name: 'mail' %}</span><h2 class="h3">{{ 'contact.email' | t }}</h2><p class="b">{{ settings.email | escape }}</p><p class="s mut">{{ section.settings.email_note | escape }}</p><div class="row wrap g8"><a class="btn o" href="mailto:{{ settings.email }}">{{ 'contact.write' | t }}</a></div></li>
+    {%- endif -%}
+    {%- if settings.address != blank -%}
+      <li class="card col g12"><span class="dot bk">{% render 'icon', name: 'pin' %}</span><h2 class="h3">{{ 'contact.address' | t }}</h2><p class="b">{{ settings.address | escape }}</p><p class="s mut">{{ section.settings.address_note | escape }}</p><div class="row wrap g8"><a class="btn o" href="https://www.google.com/maps/search/?api=1&query={{ settings.address | url_encode }}">{{ 'contact.route' | t }}</a></div></li>
+    {%- endif -%}
+  </ul>
+  <section class="sec g2 cfm">
+    <div class="col">
+      <h2 class="h2">{{ 'contact.form_title' | t }}</h2>
+      {%- if section.settings.form_text != blank %}<p class="mut">{{ section.settings.form_text | escape }}</p>{% endif -%}
+      {%- if section.settings.menu.links.size > 0 -%}
+        <div class="cfl"><p class="b">{{ 'contact.maybe' | t }}</p>
+          <ul>{% for link in section.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}{% render 'icon', name: 'right', px: 20 %}</a></li>{% endfor %}</ul></div>
+      {%- endif -%}
+    </div>
+    {%- form 'contact', id: 'contact-form', class: 'sand col' -%}
+      {%- assign success = 'contact.sent' | t -%}
+      {% render 'form-status', form: form, success: success %}
+      {%- unless form.posted_successfully? -%}
+        <label class="fld">{{ 'forms.name' | t }}<input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | escape }}"></label>
+        <div class="g2 k2 two">
+          <label class="fld">{{ 'forms.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}"></label>
+          <label class="fld">{{ 'contact.phone' | t }}<input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}"></label>
+        </div>
+        <label class="fld">{{ 'contact.topic' | t }}
+          <select name="contact[Тема]">
+            {%- assign topics = 'size,order,return,partner' | split: ',' -%}
+            {%- for topic in topics -%}{%- assign topic_key = 'contact.topics.' | append: topic -%}<option>{{ topic_key | t }}</option>{%- endfor -%}
+          </select>
+        </label>
+        <label class="fld">{{ 'contact.order' | t }}<input type="text" name="contact[Номер замовлення]"></label>
+        <label class="fld">{{ 'contact.message' | t }}<textarea name="contact[body]" required>{{ form.body | escape }}</textarea></label>
+        <button class="btn f" type="submit">{{ 'contact.send' | t }}</button>
+        {%- assign privacy_url = settings.privacy_page.url | default: shop.privacy_policy.url -%}
+        {%- if privacy_url != blank %}<p class="s mut">{{ 'contact.agree' | t }} <a class="ia" href="{{ privacy_url }}">{{ 'contact.agree_link' | t }}</a>.</p>{% endif -%}
+      {%- endunless -%}
+    {%- endform -%}
+  </section>
+  {%- if section.settings.requisites != blank -%}
+    <section class="sec col"><h2 class="h2">{{ 'contact.requisites' | t }}</h2>{% render 'size-table', text: section.settings.requisites, label: 'ORIЇ' %}</section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Контакти",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Телефон, email, адреса й соцмережі беруться з налаштувань теми. Порожні картки не показуються."
+    },
+    {
+      "type": "text",
+      "id": "chat_note",
+      "label": "Підпис під месенджерами",
+      "default": "Розміри, наявність, порада щодо образу"
+    },
+    {
+      "type": "text",
+      "id": "phone_note",
+      "label": "Підпис під телефоном"
+    },
+    {
+      "type": "text",
+      "id": "email_note",
+      "label": "Підпис під email",
+      "default": "Співпраця, повернення, документи"
+    },
+    {
+      "type": "text",
+      "id": "address_note",
+      "label": "Підпис під адресою"
+    },
+    {
+      "type": "text",
+      "id": "form_text",
+      "label": "Текст біля форми"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Швидкі посилання біля форми"
+    },
+    {
+      "type": "textarea",
+      "id": "requisites",
+      "label": "Реквізити",
+      "info": "Перший рядок містить заголовки, значення розділяйте знаком |."
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

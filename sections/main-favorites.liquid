@@ -1,13 +1,28 @@
 <div class="w" data-favorites-page data-products-url="{{ routes.root_url | append: '/products' | replace: '//', '/' }}">
-  <h1 class="h1 ph1">{{ 'favorites.title' | t }}</h1>
+  <div data-favorites-head>
+    {%- assign title = 'favorites.title' | t -%}
+    {% render 'breadcrumbs', title: title, plain: true %}
+    <h1 class="h1 cth">{{ title }}</h1>
+  </div>
   <p class="mut" data-favorites-loading role="status">{{ 'favorites.loading' | t }}</p>
-  <div class="col g24" data-favorites-empty hidden>
-    <p class="lead">{{ 'favorites.empty' | t }}</p>
-    <div><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a></div>
+  <div data-favorites-empty hidden>
+    {%- capture actions -%}
+      <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a>
+      {%- if section.settings.second_link != blank %}<a class="btn o" href="{{ section.settings.second_link }}">{{ section.settings.second_label | escape }}</a>{% endif -%}
+    {%- endcapture -%}
+    {%- assign title = 'favorites.empty' | t -%}
+    {%- assign text = 'favorites.empty_text' | t -%}
+    {% render 'empty-state', ornament: 'heart-on', bg: '#F1EBE1', title: title, text: text, actions: actions %}
   </div>
   <div class="g4" data-favorites-grid></div>
 </div>
 
 {% schema %}
-{ "name": "Обране" }
+{
+  "name": "Обране",
+  "settings": [
+    { "type": "text", "id": "second_label", "label": "Друга кнопка в порожньому обраному", "default": "Дивитись лукбуки" },
+    { "type": "url", "id": "second_link", "label": "Її посилання" }
+  ]
+}
 {% endschema %}

@@ -1,0 +1,5 @@
+{%- comment -%} Розгортка. Параметри: title, content (готовий HTML), open {%- endcomment -%}
+<details class="acc"{% if open %} open{% endif %}>
+  <summary><span>{{ title }}</span><span class="pl">{% render 'icon', name: 'plus', px: 16 %}</span></summary>
+  <div class="in rte">{{ content }}</div>
+</details>

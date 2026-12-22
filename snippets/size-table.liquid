@@ -1,0 +1,14 @@
+{%- comment -%} Таблиця з тексту: рядки з нового рядка, клітинки через |. Параметри: text, label {%- endcomment -%}
+{%- assign rows = text | strip | newline_to_br | split: '<br />' -%}
+<div class="tb" tabindex="0" role="region" aria-label="{% if label != blank %}{{ label | escape }}{% else %}{{ 'sizes.title' | t }}{% endif %}">
+  <table>
+    {%- assign head = rows.first | strip | split: '|' -%}
+    <thead><tr>{% for cell in head %}<th scope="col">{{ cell | strip | escape }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {%- for row in rows offset: 1 -%}
+        {%- assign cells = row | strip | split: '|' -%}
+        <tr>{% for cell in cells %}{% if forloop.first %}<th scope="row">{{ cell | strip | escape }}</th>{% else %}<td>{{ cell | strip | escape }}</td>{% endif %}{% endfor %}</tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

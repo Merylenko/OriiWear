@@ -10,6 +10,8 @@
     {{ 'orii.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
     <script src="{{ 'orii.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer></script>
+    <script src="{{ 'search.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
   <body class="r">
@@ -17,5 +19,7 @@
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
+    {% section 'cookie-banner' %}
   </body>
 </html>

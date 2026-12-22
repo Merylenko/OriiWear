@@ -13,5 +13,5 @@
     @font-face{font-family:Forum;font-style:normal;font-weight:400;font-display:swap;src:url("{{ forum | asset_url }}") format("woff2");unicode-range:{{ parts[1] }}}
     @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url("{{ inter | asset_url }}") format("woff2");unicode-range:{{ parts[1] }}}
   {%- endfor %}
-  :root{--serif:Forum,Georgia,serif;--sans:Inter,system-ui,sans-serif;--torn:url("{{ 'torn-red.png' | asset_url }}");--torn-cream:url("{{ 'torn-cream.png' | asset_url }}")}
+  :root{--serif:Forum,Georgia,serif;--sans:Inter,system-ui,sans-serif;--torn:url("{{ 'torn-red.png' | asset_url }}");--linen:url("{{ 'linen.jpg' | asset_url }}");--torn-cream:url("{{ 'torn-cream.png' | asset_url }}")}
 {% endstyle %}

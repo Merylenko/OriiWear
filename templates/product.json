@@ -2,10 +2,55 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "delivery": {
+          "type": "tab",
+          "settings": {
+            "title": "Доставка й оплата",
+            "text": "<p><strong>По Україні:</strong> Нова пошта, 1–3 дні</p><p><strong>За кордон:</strong> ЄС, США, Канада: 5–14 днів</p><p><strong>Оплата:</strong> картка, Apple Pay або післяплата</p><p><a href=\"/pages/delivery\">Усі умови доставки</a></p>",
+            "open": true
+          }
+        },
+        "returns": {
+          "type": "tab",
+          "settings": {
+            "title": "Обмін і повернення",
+            "text": "<p>14 днів після отримання, якщо річ не носили й збережені бирки. <a href=\"/pages/returns\">Як повернути</a></p>",
+            "open": false,
+            "text_mto": "<p>[Умови повернення для речей, виготовлених під замовлення.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "delivery",
+        "returns"
+      ],
+      "settings": {}
+    },
+    "complete": {
+      "type": "product-recommendations",
+      "settings": {
+        "title": "Доповни образ",
+        "intent": "complementary"
+      }
+    },
+    "banner": {
+      "type": "photo-banner",
+      "settings": {
+        "inset": true,
+        "title": "Зимові лукбуки",
+        "link": "/pages/lookbook"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
       "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "complete",
+    "banner",
+    "related"
   ]
 }

@@ -19,6 +19,7 @@ function toggleMega(trigger) {
   document.querySelector('[data-mega-dim]').hidden = false;
   trigger.setAttribute('aria-expanded', 'true');
   openTrigger = trigger;
+  document.getElementById(trigger.dataset.mega).querySelector('input')?.focus();
 }
 
 /* Обране: зберігається в браузері покупця */
@@ -63,6 +64,7 @@ async function loadFavorites(root) {
   grid.replaceChildren(...cards.filter(Boolean));
   root.querySelector('[data-favorites-loading]').hidden = true;
   root.querySelector('[data-favorites-empty]').hidden = grid.children.length > 0;
+  root.querySelector('[data-favorites-head]').hidden = grid.children.length === 0;
   paintFavorites(grid);
 }
 
@@ -116,6 +118,9 @@ document.addEventListener('click', (event) => {
     return;
   }
   if (openTrigger && !target.closest('.mega')) closeMega();
+  const opener = target.closest('[data-dialog]');
+  if (opener) document.getElementById(opener.dataset.dialog).showModal();
+  if (target.closest('[data-dialog-close]') || target.matches('.dlg')) target.closest('dialog').close();
   const favorite = target.closest('[data-fav]');
   if (favorite) toggleFavorite(favorite.dataset.fav);
   if (target.closest('[data-menu-open]')) document.querySelector('[data-menu]').showModal();
@@ -131,6 +136,9 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('focusin', (event) => {
   if (openTrigger && !event.target.closest('.hdr-sec')) closeMega();
 });
+document.addEventListener('change', (event) => {
+  if (event.target.matches('[data-autosubmit]')) event.target.form.requestSubmit();
+});
 document.addEventListener('orii:content', (event) => paintFavorites(event.detail));
 matchMedia('(min-width: 861px)').addEventListener('change', () => {
   closeMega();
@@ -140,5 +148,12 @@ window.addEventListener('storage', (event) => {
   if (event.key === FAV_KEY) paintFavorites();
 });
 document.addEventListener('shopify:section:load', (event) => init(event.target));
+
+/* Після надсилання форми з вікна Shopify повертає на сторінку з якорем цієї форми: показуємо відповідь там само */
+if (location.hash) {
+  document.querySelectorAll('[data-dialog-hash]').forEach((dialog) => {
+    if (location.hash === `#${dialog.dataset.dialogHash}` && dialog.querySelector('.okm, .al')) dialog.showModal();
+  });
+}
 
 init();

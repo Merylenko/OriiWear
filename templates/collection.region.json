@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "hero": {
+      "type": "region-hero",
+      "settings": {}
+    },
+    "catalog": {
+      "type": "main-collection",
+      "settings": {
+        "embedded": true
+      }
+    },
+    "story": {
+      "type": "collection-story",
+      "settings": {}
+    },
+    "others": {
+      "type": "link-cards",
+      "settings": {
+        "title": "Інші регіони"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "catalog",
+    "story",
+    "others"
+  ]
+}

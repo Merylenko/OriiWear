@@ -1,0 +1,22 @@
+{%- assign story = collection.metafields.custom.story -%}
+{%- if story.value != blank -%}
+  <section class="w sec"><div class="g2 bi"><h2 class="h2">{{ collection.metafields.custom.story_title.value | default: collection.title | escape }}</h2><div class="rte">{{ story | metafield_tag }}</div></div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Історія регіону",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Текст береться з метаполів колекції custom.story_title і custom.story."
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

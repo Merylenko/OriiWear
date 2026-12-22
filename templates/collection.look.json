@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-look",
+      "settings": {}
+    },
+    "more": {
+      "type": "looks",
+      "settings": {
+        "title": "Інші образи",
+        "lines": false,
+        "link": "/pages/lookbook"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "more"
+  ]
+}

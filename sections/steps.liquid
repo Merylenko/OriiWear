@@ -1,0 +1,45 @@
+<div class="w stw">
+  <ol class="g4 k1">
+    {%- for block in section.blocks -%}
+      <li class="card col g8" {{ block.shopify_attributes }}><span class="h1 red">{{ forloop.index }}</span><h2 class="t">{{ block.settings.title | escape }}</h2><p class="s mut">{{ block.settings.text | escape }}</p></li>
+    {%- endfor -%}
+  </ol>
+</div>
+
+{% schema %}
+{
+  "name": "Кроки",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Крок",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Напишіть нам"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Текст"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Кроки"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

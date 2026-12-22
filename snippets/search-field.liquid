@@ -1,0 +1,10 @@
+{%- comment -%} Рядок пошуку. Параметри: value, suggest (true в шапці, вмикає підказки) {%- endcomment -%}
+<form class="sfl" action="{{ routes.search_url }}" method="get" role="search">
+  {% render 'icon', name: 'search' %}
+  <input type="search" name="q" value="{{ value | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}" autocomplete="off" enterkeyhint="search"{% if suggest %} data-suggest-input{% endif %}>
+  {%- if suggest -%}
+    <button class="ic" type="button" data-suggest-clear aria-label="{{ 'search.clear' | t }}" hidden>{% render 'icon', name: 'x' %}</button>
+  {%- elsif value != blank -%}
+    <a class="ic" href="{{ routes.search_url }}" aria-label="{{ 'search.clear' | t }}">{% render 'icon', name: 'x' %}</a>
+  {%- endif -%}
+</form>

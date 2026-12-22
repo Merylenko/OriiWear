@@ -39,7 +39,11 @@
     <div class="fb">
       <span>© {{ 'now' | date: '%Y' }} {{ settings.logo_text | default: shop.name | escape }}</span>
       <div class="row wrap g8">
-        {%- for policy in shop.policies %}<a class="p" href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor -%}
+        {%- if section.settings.legal.links.size > 0 -%}
+          {%- for link in section.settings.legal.links %}<a class="p" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor -%}
+        {%- else -%}
+          {%- for policy in shop.policies %}<a class="p" href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor -%}
+        {%- endif -%}
       </div>
       {%- if shop.enabled_payment_types.size > 0 -%}
         <ul class="pay" aria-label="{{ 'footer.payments' | t }}">
@@ -53,7 +57,10 @@
 {% schema %}
 {
   "name": "Футер",
-  "settings": [ { "type": "paragraph", "content": "Телефон, email і соцмережі задаються в налаштуваннях теми. Оферта й політики беруться з розділу «Політики» магазину." } ],
+  "settings": [
+    { "type": "link_list", "id": "legal", "label": "Оферта й політика", "info": "Якщо меню не вибрано, показуємо «Політики» магазину." },
+    { "type": "paragraph", "content": "Телефон, email і соцмережі задаються в налаштуваннях теми." }
+  ],
   "blocks": [
     { "type": "menu", "name": "Колонка посилань", "settings": [
       { "type": "text", "id": "title", "label": "Заголовок", "default": "Магазин" },

@@ -1,0 +1,25 @@
+<div data-recommendations="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=4&intent={{ section.settings.intent }}&section_id={{ section.id }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <section class="w sec">
+      <div class="hd">
+        <h2 class="h2">{{ section.settings.title | escape }}</h2>
+        {%- if section.settings.intent == 'related' %}<a class="lnk" href="{{ routes.all_products_collection_url }}">{{ 'general.see_all' | t }}</a>{% endif -%}
+      </div>
+      <div class="g4">
+        {%- for item in recommendations.products %}{% render 'product-card', product: item %}{% endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Рекомендації",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Заголовок", "default": "Вам може сподобатися" },
+    { "type": "select", "id": "intent", "label": "Які товари", "default": "related", "options": [ { "value": "related", "label": "Схожі, добирає Shopify" }, { "value": "complementary", "label": "До образу, задаються в Search & Discovery" } ] }
+  ],
+  "presets": [ { "name": "Рекомендації" } ],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

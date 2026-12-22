@@ -1,0 +1,36 @@
+<div class="w phd">
+  {%- assign title = section.settings.title | default: page.title -%}
+  {% render 'breadcrumbs', title: title, plain: true %}
+  <h1 class="h1">{{ title | escape }}</h1>
+  {%- if section.settings.text != blank %}<div class="lead rte">{{ section.settings.text }}</div>{% endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Заголовок сторінки",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "info": "Якщо порожньо, береться назва сторінки."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Вступ"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Заголовок сторінки"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

@@ -1,4 +1,5 @@
 {%- liquid
+  assign embedded = section.settings.embedded
   assign is_all = false
   if collection.handle == 'all'
     assign is_all = true
@@ -19,6 +20,10 @@
       endif
     endif
   endfor
+  assign show_type = false
+  if is_all or embedded
+    assign show_type = true
+  endif
   assign title = collection.title
   if is_all
     assign title = 'general.all_catalog' | t
@@ -44,10 +49,10 @@
     endif
   endfor
 -%}
-<div class="w" data-catalog data-section="{{ section.id }}">
-  {% render 'breadcrumbs', title: title, parent: tab, catalog: is_all %}
+<div class="w{% if embedded %} sec{% endif %}" data-catalog data-section="{{ section.id }}"{% if embedded %} id="catalog"{% endif %}>
+  {%- unless embedded %}{% render 'breadcrumbs', title: title, parent: tab, catalog: is_all %}{% endunless -%}
 
-  {%- unless is_all or catalog_link.links.size == 0 -%}
+  {%- unless is_all or embedded or catalog_link.links.size == 0 -%}
     <nav class="tabs scr" aria-label="{{ 'collection.sections' | t }}">
       <a href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>
       {%- for link in catalog_link.links -%}
@@ -60,7 +65,7 @@
 
   <div{% if is_all %} data-rail{% endif %}>
     <div class="row sb endb wrap cth">
-      <h1 class="h1">{{ title | escape }}</h1>
+      {% if embedded %}<h2 class="h2">{{ 'regions.catalog' | t: title: title | escape }}</h2>{% else %}<h1 class="h1">{{ title | escape }}</h1>{% endif %}
       <div class="row g24">
         <span class="mut" data-part="count" role="status">{{ 'collection.models' | t: count: collection.products_count }}</span>
         {%- if is_all and section.blocks.size > 0 -%}
@@ -85,7 +90,7 @@
       <a class="chip on" href="{{ collection.url }}" aria-current="page">{{ 'collection.all_products' | t }}</a>
       {%- for link in section.settings.all_menu.links %}<a class="chip" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor -%}
     </nav>
-  {%- elsif tab.links.size > 0 -%}
+  {%- elsif tab.links.size > 0 and embedded != true -%}
     <nav class="chips scr" aria-label="{{ 'collection.subsections' | t }}">
       <a class="chip{% if tab.url == collection.url %} on{% endif %}" href="{{ tab.url }}"{% if tab.url == collection.url %} aria-current="page"{% endif %}>{{ 'collection.all_short' | t }}</a>
       {%- for link in tab.links %}<a class="chip{% if link.url == collection.url %} on{% endif %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
@@ -137,7 +142,7 @@
             {%- for product in collection.products -%}
               {%- assign lazy = true -%}
               {%- if forloop.index <= 3 %}{% assign lazy = false %}{% endif -%}
-              {% render 'product-card', product: product, lazy: lazy, show_type: is_all %}
+              {% render 'product-card', product: product, lazy: lazy, show_type: show_type %}
             {%- endfor -%}
           </div>
           <div class="col cmore" data-more>
@@ -184,7 +189,7 @@
           </div>
         </div>
       {%- endif -%}
-      {%- if collection.description != blank %}<div class="rte nar cdesc">{{ collection.description }}</div>{% endif -%}
+      {%- if collection.description != blank and embedded != true %}<div class="rte nar cdesc">{{ collection.description }}</div>{% endif -%}
     </div>
   </div>
 </div>
@@ -216,6 +221,13 @@
       "max": 48,
       "step": 6,
       "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "embedded",
+      "label": "Частина іншої сторінки",
+      "default": false,
+      "info": "Без крихт і вкладок, заголовок менший. Так каталог стоїть на сторінці регіону."
     },
     {
       "type": "header",

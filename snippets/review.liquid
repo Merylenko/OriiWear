@@ -1,0 +1,17 @@
+{%- comment -%} Один відгук із метаоб'єкта review: author, rating, text, note, date, photos. Параметри: review {%- endcomment -%}
+<article class="rvw">
+  <div class="row sb top0">
+    <div><h3 class="b">{{ review.author.value | escape }}</h3>{% if review.note.value != blank %}<p class="s mut">{{ review.note.value | escape }}</p>{% endif %}</div>
+    {%- if review.date.value != blank %}<span class="s mut">{{ review.date.value | time_tag: '%d.%m.%Y' }}</span>{% endif -%}
+  </div>
+  {% render 'stars', rating: review.rating.value %}
+  <p>{{ review.text.value | escape | newline_to_br }}</p>
+  {%- if review.photos.value.count > 0 -%}
+    <div class="row g8 wrap">
+      {%- for photo in review.photos.value -%}
+        {%- assign photo_alt = 'sections.world.photo' | t: name: review.author.value -%}
+        {{ photo | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '88px', alt: photo_alt }}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</article>

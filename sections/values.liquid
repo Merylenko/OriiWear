@@ -1,0 +1,98 @@
+<section class="w sec">
+  <h2 class="h2 vlh">{{ section.settings.title | escape }}</h2>
+  <ul class="g3">
+    {%- for block in section.blocks -%}
+      <li class="col g12" {{ block.shopify_attributes }}>
+        <span class="emb sm" style="background:{{ block.settings.bg }}"><img src="{{ 'orn-' | append: block.settings.ornament | append: '.svg' | asset_url }}" alt="" width="60" height="60" loading="lazy"></span>
+        <h3 class="h3">{{ block.settings.title | escape }}</h3><p class="mut">{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Що важливо",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Що для нас важливо"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Пункт",
+      "settings": [
+        {
+          "type": "select",
+          "id": "ornament",
+          "label": "Орнамент",
+          "default": "tulip",
+          "options": [
+            {
+              "value": "tulip",
+              "label": "Тюльпан"
+            },
+            {
+              "value": "star",
+              "label": "Зірка-сорокаклинець"
+            },
+            {
+              "value": "deer",
+              "label": "Олень"
+            },
+            {
+              "value": "field",
+              "label": "Засіяне поле"
+            },
+            {
+              "value": "zirka",
+              "label": "Восьмикутна зірка"
+            },
+            {
+              "value": "kolos",
+              "label": "Колос"
+            },
+            {
+              "value": "sonce",
+              "label": "Сонце"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Колір кола",
+          "default": "#812800"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Орнамент має адресу"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Текст"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Що важливо"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

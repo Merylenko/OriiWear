@@ -3,9 +3,62 @@
     "main": {
       "type": "main-404",
       "settings": {}
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "women": {
+          "type": "category",
+          "settings": {
+            "title": "Жінкам",
+            "ornament": "tulip",
+            "bg": "#812800",
+            "fg": "#FAF7F2",
+            "unit": "models"
+          }
+        },
+        "men": {
+          "type": "category",
+          "settings": {
+            "title": "Чоловікам",
+            "ornament": "star",
+            "bg": "#53441B",
+            "fg": "#FAF7F2",
+            "unit": "models"
+          }
+        },
+        "kids": {
+          "type": "category",
+          "settings": {
+            "title": "Дітям",
+            "ornament": "deer",
+            "bg": "#BABD92",
+            "fg": "#141414",
+            "unit": "models"
+          }
+        },
+        "jewelry": {
+          "type": "category",
+          "settings": {
+            "title": "Прикраси",
+            "ornament": "field",
+            "bg": "#141414",
+            "fg": "#FAF7F2",
+            "unit": "items"
+          }
+        }
+      },
+      "block_order": [
+        "women",
+        "men",
+        "kids",
+        "jewelry"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "categories"
   ]
 }

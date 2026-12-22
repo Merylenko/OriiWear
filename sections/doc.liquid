@@ -1,0 +1,66 @@
+<div class="w">
+  <div class="doc">
+    <nav class="toc" aria-label="{{ 'general.contents' | t }}">
+      {%- for block in section.blocks %}<a href="#{{ section.id }}-{{ forloop.index }}">{{ block.settings.title | escape }}</a>{% endfor -%}
+    </nav>
+    <div class="col dcs">
+      {%- for block in section.blocks -%}
+        <section class="dsec" id="{{ section.id }}-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <h2 class="h2">{{ block.settings.title | escape }}</h2>
+          {%- if block.settings.table != blank %}{% render 'size-table', text: block.settings.table, label: block.settings.title %}{% endif -%}
+          {%- if block.settings.text != blank %}<div class="col g12">{{ block.settings.text }}</div>{% endif -%}
+          {%- if block.settings.cookies %}<div><button class="btn o" type="button" data-dialog="dlg-cookies">{{ 'cookies.settings_title' | t }}</button></div>{% endif -%}
+        </section>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Текст із розділами",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Розділ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Розділ"
+        },
+        {
+          "type": "textarea",
+          "id": "table",
+          "label": "Таблиця",
+          "info": "Перший рядок містить заголовки, значення розділяйте знаком |."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Текст"
+        },
+        {
+          "type": "checkbox",
+          "id": "cookies",
+          "label": "Додати кнопку налаштувань cookie",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Текст із розділами"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

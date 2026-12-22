@@ -1,0 +1,167 @@
+<div class="w">
+  <nav class="chips fqn" aria-label="{{ 'general.contents' | t }}">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'group' %}<a class="chip" href="#{{ block.settings.anchor | default: block.id }}">{{ block.settings.short | default: block.settings.title | escape }}</a>{% endif -%}
+    {%- endfor -%}
+  </nav>
+  {%- for group in section.blocks -%}
+    {%- if group.type == 'group' -%}
+      {%- assign position = forloop.index -%}
+      <section class="fsec" id="{{ group.settings.anchor | default: group.id }}" {{ group.shopify_attributes }}>
+        <div class="row top0"><span class="dot {{ group.settings.color }}">{% render 'icon', name: group.settings.icon %}</span><div><h2 class="h2">{{ group.settings.title | escape }}</h2><p class="s mut">{{ group.settings.text | escape }}</p></div></div>
+        <div>
+          {%- if group.settings.care -%}
+            <ul class="cic">
+              {%- assign signs = 'wash,bleach,iron,hanger' | split: ',' -%}
+              {%- for sign in signs -%}
+                {%- assign sign_key = 'care.' | append: sign -%}
+                <li>{% render 'icon', name: sign, px: 28 %}<span class="s">{{ sign_key | t }}</span></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- comment -%} Питання належать розділу, під яким стоять у списку блоків {%- endcomment -%}
+          {%- for block in section.blocks offset: position -%}
+            {%- if block.type == 'group' -%}
+              {%- break -%}
+            {%- else -%}
+              <div {{ block.shopify_attributes }}>
+                {%- assign question = block.settings.title | escape -%}
+                {% render 'accordion', title: question, content: block.settings.text, open: block.settings.open %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Питання й відповіді",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Розділ питань",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Заголовок",
+          "default": "Розділ"
+        },
+        {
+          "type": "text",
+          "id": "short",
+          "label": "Коротка назва для кнопки"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Підпис"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Якір у посиланні",
+          "info": "Латиницею, наприклад: care"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Іконка",
+          "default": "spool",
+          "options": [
+            {
+              "value": "spool",
+              "label": "Нитки"
+            },
+            {
+              "value": "ruler",
+              "label": "Розміри"
+            },
+            {
+              "value": "drop",
+              "label": "Крапля"
+            },
+            {
+              "value": "box",
+              "label": "Посилка"
+            },
+            {
+              "value": "shield",
+              "label": "Захист"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "color",
+          "label": "Колір кола",
+          "default": "red",
+          "options": [
+            {
+              "value": "red",
+              "label": "Червоно-коричневий"
+            },
+            {
+              "value": "gr",
+              "label": "Зелений"
+            },
+            {
+              "value": "cr",
+              "label": "Світлий із рамкою"
+            },
+            {
+              "value": "bk",
+              "label": "Чорний"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "care",
+          "label": "Показати значки догляду",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Питання",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Питання",
+          "default": "Питання"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Відповідь"
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Одразу розгорнуте",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Питання й відповіді"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

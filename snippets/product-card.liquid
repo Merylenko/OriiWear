@@ -1,22 +1,11 @@
 {%- comment -%}
-  Картка товару. Параметри: product (без нього малюється заготовка), lazy, show_type (тип товару над назвою).
-  Бейдж: немає в наявності, знижка або текст із метаполя custom.badge.
+  Картка товару. Параметри: product (без нього малюється заготовка), lazy,
+  show_type (тип товару над назвою), action (кнопка «Обрати розмір» для сторінки обраного)
 {%- endcomment -%}
 {%- liquid
   assign loading = 'lazy'
   if lazy == false
     assign loading = 'eager'
-  endif
-  assign badge = product.metafields.custom.badge.value
-  assign badge_class = ''
-  if product and product.available == false
-    assign badge = 'product.sold_out' | t
-  elsif product.compare_at_price > product.price
-    assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor
-    if off > 0
-      assign badge = '−' | append: off | append: ' %'
-      assign badge_class = 'sale'
-    endif
   endif
 -%}
 <article class="pc">
@@ -24,20 +13,15 @@
     {%- if product -%}
       <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
         {%- if product.featured_image -%}
-          {{ product.featured_image | image_url: width: 900 | image_tag: loading: loading, class: 'ph pcimg', widths: '180, 320, 480, 640, 900', sizes: '(max-width: 860px) 46vw, 302px', alt: '' }}
+          {% render 'product-image', image: product.featured_image, loading: loading, class: 'pcimg', sizes: '(max-width: 860px) 46vw, 302px', alt: '' %}
         {%- else -%}
           <span class="slot pcimg">{{ 'product.photo' | t }}</span>
         {%- endif -%}
       </a>
+      {% render 'product-badge', product: product %}
+      {%- if settings.favorites %}{% render 'favorite-button', product: product %}{% endif -%}
     {%- else -%}
       <span class="slot pcimg">{{ 'product.photo' | t }}</span>
-    {%- endif -%}
-    {%- if badge != blank %}<span class="bdg {{ badge_class }}">{{ badge | escape }}</span>{% endif -%}
-    {%- if product and settings.favorites -%}
-      <button class="fav" type="button" data-fav="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'product.fav_add' | t: title: product.title | escape }}">
-        <img src="{{ 'heart-off.svg' | asset_url }}" alt="" width="24" height="22" loading="lazy">
-        <img src="{{ 'heart-on.svg' | asset_url }}" alt="" width="24" height="22" loading="lazy">
-      </button>
     {%- endif -%}
   </div>
   {%- if show_type and product.type != blank %}<p class="xs mut ptype">{{ product.type | escape }}</p>{% endif %}
@@ -49,4 +33,7 @@
       <span>{{ 'product.example' | t }}</span><b>{{ 'product.price' | t }}</b>
     {%- endif -%}
   </div>
+  {%- if action and product -%}
+    <a class="btn o f" href="{{ product.url }}">{% if product.available == false %}{{ 'product.notify_short' | t }}{% elsif product.has_only_default_variant %}{{ 'product.view' | t }}{% else %}{{ 'product.choose' | t }}{% endif %}</a>
+  {%- endif -%}
 </article>

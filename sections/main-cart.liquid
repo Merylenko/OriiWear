@@ -1,39 +1,64 @@
-<div class="w">
-  <h1 class="h1 ph1">{{ 'cart.title' | t }}</h1>
-  {%- if cart.item_count > 0 -%}
-    <form class="sp" action="{{ routes.cart_url }}" method="post">
-      <div>
-        {%- for item in cart.items -%}
-          <div class="li">
-            {%- if item.image %}<a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', class: 'ph', alt: '' }}</a>{% else %}<span class="slot"></span>{% endif -%}
-            <div class="col g8">
-              <a class="t" href="{{ item.url }}">{{ item.product.title | escape }}</a>
-              {%- unless item.product.has_only_default_variant %}<p class="s mut">{{ item.variant.title | escape }}</p>{% endunless -%}
-              <div class="row wrap g12">
-                <label class="fld">{{ 'cart.quantity' | t }}<input type="number" name="updates[]" value="{{ item.quantity }}" min="0"></label>
-                <a class="lnk s" href="{{ item.url_to_remove }}" aria-label="{{ 'cart.remove' | t }}: {{ item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
-              </div>
-              <p class="b">{{ item.final_line_price | money_without_trailing_zeros }}</p>
-            </div>
+{%- liquid
+  assign full = 0
+  for item in cart.items
+    assign line = item.variant.compare_at_price | times: item.quantity
+    if line < item.original_line_price
+      assign line = item.original_line_price
+    endif
+    assign full = full | plus: line
+  endfor
+  assign off = full | minus: cart.total_price
+-%}
+<div class="w" data-cart-page>
+  <div data-cart-live="{{ section.id }}">
+    {%- if cart.item_count > 0 -%}
+      {%- assign title = 'cart.title' | t -%}
+      {% render 'breadcrumbs', title: title, plain: true %}
+      <div class="row sb endb cth"><h1 class="h1">{{ title }}</h1><span class="mut">{{ 'cart.count' | t: count: cart.item_count }}</span></div>
+      <form class="sp" action="{{ routes.cart_url }}" method="post">
+        <div>
+          <p class="al" role="alert" data-cart-error hidden></p>
+          <ul>{%- for item in cart.items %}{% render 'cart-line', item: item, scope: 'p' %}{% endfor -%}</ul>
+          <hr class="hr">
+          <a class="lnk" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+        </div>
+        <aside class="sand col g24" aria-label="{{ 'cart.order' | t }}">
+          <h2 class="h3">{{ 'cart.order' | t }}</h2>
+          <div class="col g12">
+            <div class="sum"><span>{{ 'cart.goods' | t: count: cart.item_count }}</span><span>{{ full | money_without_trailing_zeros }}</span></div>
+            {%- if off > 0 %}<div class="sum red"><span>{{ 'cart.discount' | t }}</span><span>−{{ off | money_without_trailing_zeros }}</span></div>{% endif -%}
+            <div class="sum"><span>{{ 'cart.delivery' | t }}</span><span class="mut">{{ 'cart.delivery_later' | t }}</span></div>
+            <hr class="hr">
+            <div class="sum tot"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
           </div>
-        {%- endfor -%}
-      </div>
-      <aside class="sand col">
-        {%- for discount in cart.cart_level_discount_applications %}<div class="sum red"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</span></div>{% endfor -%}
-        <div class="sum tot"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
-        <p class="s mut">{{ 'cart.note' | t }}</p>
-        <button class="btn f" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
-        <button class="btn o f" type="submit" name="update">{{ 'cart.update' | t }}</button>
-      </aside>
-    </form>
-  {%- else -%}
-    <div class="col g24">
-      <p class="lead">{{ 'cart.empty' | t }}</p>
-      <div><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a></div>
-    </div>
-  {%- endif -%}
+          <p class="s mut">{{ 'cart.promo' | t }}</p>
+          <button class="btn f" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+          {%- if section.blocks.size > 0 -%}
+            <ul class="col g12 s">
+              {%- for block in section.blocks %}<li class="row g12" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon, px: 20 %} {{ block.settings.text | escape }}</li>{% endfor -%}
+            </ul>
+          {%- endif -%}
+        </aside>
+      </form>
+    {%- else -%}
+      {%- capture actions -%}
+        <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a>
+        {%- if settings.favorites and settings.favorites_page != blank %}<a class="btn o" href="{{ settings.favorites_page.url }}">{{ 'favorites.mine' | t }}</a>{% endif -%}
+      {%- endcapture -%}
+      {%- assign title = 'cart.empty' | t -%}
+      {%- assign text = 'cart.empty_text' | t -%}
+      {% render 'empty-state', ornament: 'orn-tulip', bg: '#812800', title: title, text: text, actions: actions %}
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
-{ "name": "Кошик" }
+{
+  "name": "Кошик",
+  "blocks": [ { "type": "note", "name": "Рядок з умовами", "settings": [
+    { "type": "select", "id": "icon", "label": "Іконка", "default": "box", "options": [ { "value": "box", "label": "Посилка" }, { "value": "swap", "label": "Обмін" }, { "value": "shield", "label": "Захист" }, { "value": "globe", "label": "Земна куля" } ] },
+    { "type": "text", "id": "text", "label": "Текст", "default": "Нова пошта, 1–3 дні" }
+  ] } ],
+  "max_blocks": 4
+}
 {% endschema %}

@@ -1,3 +1,17 @@
+{%- if section.settings.inset -%}
+  {%- if section.settings.image -%}
+    <section class="w sec">
+      <div class="bn">
+        {{ section.settings.image | image_url: width: 2600 | image_tag: loading: 'lazy', widths: '600, 900, 1300, 2000, 2600', sizes: '(max-width: 1440px) 100vw, 1280px' }}
+        <div class="scrim"></div>
+        <div class="col g12">
+          <h2 class="h1">{{ section.settings.title | escape }}</h2>
+          {%- if section.settings.button != blank %}<div><a class="btn l" href="{{ section.settings.link | default: routes.collections_url }}">{{ section.settings.button | escape }} {% render 'icon', name: 'arr', px: 18 %}</a></div>{% endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+{%- else -%}
 <section class="pb{% if section.settings.image %} has{% endif %}">
   {%- if section.settings.image -%}
     {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'lazy', class: 'hbg', widths: '600, 900, 1200, 1600, 2200, 3000', sizes: '100vw' }}
@@ -13,12 +27,14 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Фото-банер",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Фото", "info": "Щонайменше 2400 px завширшки." },
+    { "type": "checkbox", "id": "inset", "label": "У рамці сторінки, із заокругленими кутами", "default": false, "info": "Без фото такий банер не показується." },
     { "type": "text", "id": "title", "label": "Заголовок", "default": "Регіональні вишиванки" },
     { "type": "text", "id": "text", "label": "Текст" },
     { "type": "text", "id": "button", "label": "Текст кнопки", "default": "Перейти до колекції" },

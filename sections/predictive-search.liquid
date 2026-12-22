@@ -1,0 +1,40 @@
+{%- comment -%} Підказки пошуку: їх запитує search.js через /search/suggest {%- endcomment -%}
+<div data-suggest-result>
+  {%- if predictive_search.performed -%}
+    {%- assign found = predictive_search.resources -%}
+    {%- assign total = found.products.size | plus: found.collections.size | plus: found.queries.size -%}
+    {%- if total > 0 -%}
+      <div class="sg">
+        <div class="col g24">
+          {%- if found.queries.size > 0 -%}
+            <div><p class="s mut">{{ 'search.hints' | t }}</p><ul>{% for item in found.queries %}<li><a href="{{ item.url }}">{{ item.styled_text }}</a></li>{% endfor %}</ul></div>
+          {%- endif -%}
+          {%- if found.collections.size > 0 -%}
+            <div><p class="s mut">{{ 'search.sections' | t }}</p><ul>{% for item in found.collections %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor %}</ul></div>
+          {%- endif -%}
+        </div>
+        {%- if found.products.size > 0 -%}
+          <div>
+            <p class="s mut sgt">{{ 'search.products' | t }}</p>
+            <div class="g4 k4">
+              {%- for item in found.products -%}
+                <a class="smn" href="{{ item.url }}">
+                  {%- if item.featured_image %}{% render 'product-image', image: item.featured_image, loading: 'eager', class: 'pcimg', widths: '132, 264, 400', sizes: '200px', alt: '' %}{% else %}<span class="slot pcimg"></span>{% endif -%}
+                  <span class="s">{{ item.title | escape }}<br>{% render 'price', product: item %}</span>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="sga"><a class="btn o" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">{{ 'search.all_results' | t }}</a></div>
+    {%- else -%}
+      {%- assign terms = predictive_search.terms | escape -%}
+      <p class="mut" role="status">{{ 'search.nothing_short' | t: terms: terms }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Підказки пошуку" }
+{% endschema %}

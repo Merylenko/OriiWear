@@ -1,0 +1,37 @@
+{%- liquid
+  assign saved = cart.total_discount
+  for item in cart.items
+    if item.variant.compare_at_price > item.variant.price
+      assign diff = item.variant.compare_at_price | minus: item.variant.price | times: item.quantity
+      assign saved = saved | plus: diff
+    endif
+  endfor
+-%}
+<dialog class="cdr" data-cart-drawer data-add-url="{{ routes.cart_add_url }}" data-change-url="{{ routes.cart_change_url }}" data-error="{{ 'cart.error' | t }}" aria-label="{{ 'cart.title' | t }}">
+  <div class="cdl" data-cart-live="cart-drawer" data-count="{{ cart.item_count }}">
+    <div class="cdh"><h2 class="h3">{{ 'cart.title' | t }}{% if cart.item_count > 0 %} · {{ cart.item_count }}{% endif %}</h2><button class="ic" type="button" data-cart-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button></div>
+    {%- if cart.item_count > 0 -%}
+      <div class="cdb">
+        <p class="cok" role="status" data-cart-added hidden>{% render 'icon', name: 'check', px: 18 %} {{ 'cart.added' | t }}</p>
+        <p class="al" role="alert" data-cart-error hidden></p>
+        <ul>{%- for item in cart.items %}{% render 'cart-line', item: item, scope: 'd' %}{% endfor -%}</ul>
+      </div>
+      <form class="cdf" action="{{ routes.cart_url }}" method="post">
+        <div class="sum tot"><span>{{ 'cart.total' | t }}</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+        <p class="s mut">{% if saved > 0 %}{% assign saved_money = saved | money_without_trailing_zeros %}{{ 'cart.saved' | t: amount: saved_money }} {% endif %}{{ 'cart.note' | t }}</p>
+        <button class="btn f" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        <a class="btn o f" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+      </form>
+    {%- else -%}
+      <div class="cdb cde">
+        <span class="emb" style="background:#812800"><img src="{{ 'orn-tulip.svg' | asset_url }}" alt="" width="104" height="104" loading="lazy"></span>
+        <p class="h2">{{ 'cart.empty' | t }}</p>
+        <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{ "name": "Бічний кошик" }
+{% endschema %}

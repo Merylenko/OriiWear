@@ -1,0 +1,12 @@
+{%- comment -%} Картка образу. Образ у магазині: колекція з шаблоном look. Параметри: look {%- endcomment -%}
+<li class="pc">
+    {%- assign sum = 0 -%}
+    {%- for item in look.products %}{% assign sum = sum | plus: item.price %}{% endfor -%}
+    <a class="pic" href="{{ look.url }}" tabindex="-1" aria-hidden="true">
+      {%- if look.featured_image %}{{ look.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'ph pcimg', widths: '320, 480, 640, 900', sizes: '(max-width: 860px) 100vw, 411px', alt: '' }}{% else %}<span class="slot pcimg">{{ 'looks.photo' | t }}</span>{% endif -%}
+    </a>
+    <div class="row sb wrap g8">
+      <div><h3 class="h3"><a href="{{ look.url }}">{{ look.title | escape }}</a></h3>{% if look.products_count > 0 %}<p class="s mut">{{ 'looks.items' | t: count: look.products_count }} · {{ sum | money_without_trailing_zeros }}</p>{% endif %}</div>
+      <a class="btn o" href="{{ look.url }}">{{ 'looks.buy' | t }}</a>
+    </div>
+  </li>

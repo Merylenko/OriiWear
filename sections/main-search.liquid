@@ -1,32 +1,78 @@
+{%- liquid
+  assign terms = search.terms | escape
+  assign kind = 'product'
+  unless search.types contains 'product'
+    assign kind = 'article,page'
+  endunless
+  assign query = search.terms | url_encode
+-%}
 {%- paginate search.results by 24 -%}
-<div class="w">
-  <div class="ph1 col g24">
+<div class="w" data-catalog data-section="{{ section.id }}">
+  <div class="srh">{% render 'search-field', value: search.terms %}</div>
+  {%- if search.performed == false -%}
     <h1 class="h1">{{ 'search.title' | t }}</h1>
-    <form class="srf" action="{{ routes.search_url }}" method="get" role="search">
-      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
-      <input type="hidden" name="type" value="product">
-      <button class="btn" type="submit">{{ 'search.submit' | t }}</button>
-    </form>
-    {%- if search.performed -%}
-      {%- assign terms = search.terms | escape -%}
-      <p class="lead" role="status">{% if search.results_count > 0 %}{{ 'search.results' | t: count: search.results_count, terms: terms }}{% else %}{{ 'search.nothing' | t: terms: terms }}{% endif %}</p>
-    {%- endif -%}
-  </div>
-  {%- if search.results_count > 0 -%}
-    <div class="g4">
-      {%- for item in search.results -%}
-        {%- if item.object_type == 'product' -%}
-          {% render 'product-card', product: item %}
-        {%- else -%}
-          <a class="card" href="{{ item.url }}">{{ item.title | escape }}</a>
+  {%- elsif search.results_count > 0 -%}
+    <h1 class="h2" role="status">{{ 'search.results' | t: count: search.results_count, terms: terms }}</h1>
+  {%- endif -%}
+
+  {%- if search.performed -%}
+    {%- if search.results_count > 0 or kind != 'product' -%}
+      <div class="row sb wrap g12 srb">
+        <nav class="chips" aria-label="{{ 'search.where' | t }}">
+          <a class="chip{% if kind == 'product' %} on{% endif %}" href="{{ routes.search_url }}?q={{ query }}&type=product"{% if kind == 'product' %} aria-current="page"{% endif %}>{{ 'search.products' | t }}</a>
+          <a class="chip{% if kind != 'product' %} on{% endif %}" href="{{ routes.search_url }}?q={{ query }}&type=article,page"{% if kind != 'product' %} aria-current="page"{% endif %}>{{ 'search.pages' | t }}</a>
+        </nav>
+        {%- if kind == 'product' -%}
+          <form class="srt" action="{{ routes.search_url }}" method="get">
+            <input type="hidden" name="q" value="{{ terms }}"><input type="hidden" name="type" value="product">
+            <label class="row g8 s"><span class="mut d">{{ 'collection.sort' | t }}</span>
+              <select name="sort_by" data-autosubmit aria-label="{{ 'collection.sort' | t }}">
+                {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                {%- for option in search.sort_options %}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor -%}
+              </select>
+            </label>
+          </form>
         {%- endif -%}
-      {%- endfor -%}
-    </div>
-    {% render 'pagination', paginate: paginate %}
+      </div>
+    {%- endif -%}
+
+    {%- if search.results_count > 0 -%}
+      <div data-part="results">
+        {%- if kind == 'product' -%}
+          <div class="g4" data-grid>
+            {%- for item in search.results %}{% render 'product-card', product: item, show_type: true %}{% endfor -%}
+          </div>
+        {%- else -%}
+          <ul class="spl" data-grid>
+            {%- for item in search.results %}<li><a href="{{ item.url }}"><h3 class="h3">{{ item.title | escape }}</h3></a><p class="mut">{{ item.content | strip_html | truncatewords: 24 }}</p></li>{% endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="col cmore" data-more>
+          {%- assign shown = paginate.current_offset | plus: search.results.size -%}
+          <p class="s mut" role="status">{{ 'collection.shown' | t: shown: shown, total: search.results_count }}</p>
+          {%- if paginate.next %}<a class="btn o" href="{{ paginate.next.url }}" data-load-more>{{ 'collection.more' | t }}</a>{% endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      {%- capture actions -%}
+        <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a>
+        {%- if settings.telegram != blank %}<a class="btn o" href="{{ settings.telegram }}">{{ 'search.ask' | t }}</a>{% endif -%}
+      {%- endcapture -%}
+      {%- assign title = 'search.nothing_title' | t -%}
+      {%- assign text = 'search.nothing' | t: terms: terms -%}
+      {% render 'empty-state', ornament: 'orn-star', bg: '#53441B', title: title, text: text, actions: actions %}
+      {%- if section.settings.popular.links.size > 0 -%}
+        <section class="sec">
+          <h2 class="h2 sph">{{ 'search.popular' | t }}</h2>
+          <div class="chips">{% for link in section.settings.popular.links %}<a class="chip" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
   {%- endif -%}
 </div>
 {%- endpaginate -%}
+<script src="{{ 'catalog.js' | asset_url }}" defer></script>
 
 {% schema %}
-{ "name": "Пошук" }
+{ "name": "Пошук", "settings": [ { "type": "link_list", "id": "popular", "label": "Популярні запити", "info": "Показуємо, коли нічого не знайшлося." } ] }
 {% endschema %}

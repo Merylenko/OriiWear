@@ -1,0 +1,7 @@
+{%- comment -%} Порожній стан з орнаментом. Параметри: ornament, bg, title, text, actions (готовий HTML) {%- endcomment -%}
+<div class="est">
+  <span class="emb" style="background:{{ bg }}"><img src="{{ ornament | append: '.svg' | asset_url }}" alt="" width="104" height="104"></span>
+  <h1 class="h1">{{ title }}</h1>
+  <p class="lead">{{ text }}</p>
+  <div class="row wrap g12">{{ actions }}</div>
+</div>

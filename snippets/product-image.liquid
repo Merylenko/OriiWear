@@ -1,0 +1,25 @@
+{%- comment -%}
+  Фото товару. PNG вважаємо річчю на прозорому манекені й кладемо на фон із налаштувань теми.
+  Параметри: image, sizes, widths, loading, class, alt
+{%- endcomment -%}
+{%- liquid
+  assign url = image | image_url: width: 1600
+  assign widths_list = widths | default: '180, 320, 480, 640, 900'
+  assign ghost = false
+  if url contains '.png'
+    assign ghost = true
+  endif
+  if ghost
+    assign img_class = ''
+  else
+    assign img_class = 'ph ' | append: class
+  endif
+-%}
+{%- if ghost -%}
+  <span class="und {{ settings.backdrop }} {{ class }}">
+    {%- if settings.backdrop == 'tone' -%}{% render 'backdrop-pattern' %}{%- endif -%}
+    {{ image | image_url: width: 1600 | image_tag: loading: loading, widths: widths_list, sizes: sizes, alt: alt }}
+  </span>
+{%- else -%}
+  {{ image | image_url: width: 1600 | image_tag: loading: loading, class: img_class, widths: widths_list, sizes: sizes, alt: alt }}
+{%- endif -%}

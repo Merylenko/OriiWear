@@ -1,9 +1,11 @@
 <div class="w">
-  <div class="ph1 col g24">
-    <h1 class="h1">{{ 'not_found.title' | t }}</h1>
-    <p class="lead">{{ 'not_found.text' | t }}</p>
-    <div><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a></div>
-  </div>
+  {%- capture actions -%}
+    <a class="btn" href="{{ routes.root_url }}">{{ 'not_found.home' | t }}</a>
+    <a class="btn o" href="{{ routes.search_url }}">{{ 'general.search' | t }}</a>
+  {%- endcapture -%}
+  {%- assign title = 'not_found.title' | t -%}
+  {%- assign text = 'not_found.text' | t -%}
+  {% render 'empty-state', ornament: 'orn-deer', bg: '#BABD92', title: title, text: text, actions: actions %}
 </div>
 
 {% schema %}

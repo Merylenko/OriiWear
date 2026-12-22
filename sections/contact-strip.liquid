@@ -1,0 +1,39 @@
+<section class="w sec">
+  <div class="sand g2 cst">
+    <div class="col g12">
+      <h2 class="h2">{{ 'footer.contacts' | t }}</h2>
+      {%- if settings.hours != blank %}<p class="mut">{{ settings.hours | escape }}</p>{% endif -%}
+      {%- if settings.contacts_page != blank %}<div><a class="btn o" href="{{ settings.contacts_page.url }}">{{ 'footer.all_contacts' | t }}</a></div>{% endif -%}
+    </div>
+    <dl class="kv">
+      {%- if settings.phone != blank %}<dt>{{ 'contact.phone' | t }}</dt><dd>{{ settings.phone | escape }}</dd>{% endif -%}
+      {%- if settings.email != blank %}<dt>Email</dt><dd>{{ settings.email | escape }}</dd>{% endif -%}
+      {%- if settings.instagram != blank %}<dt>Instagram</dt><dd><a class="ia" href="{{ settings.instagram }}">{{ settings.instagram | split: '/' | last | escape }}</a></dd>{% endif -%}
+        {%- if settings.telegram != blank %}<dt>Telegram</dt><dd><a class="ia" href="{{ settings.telegram }}">{{ settings.telegram | split: '/' | last | escape }}</a></dd>{% endif -%}
+      {%- if settings.address != blank %}<dt>{{ 'contact.address' | t }}</dt><dd>{{ settings.address | escape }}</dd>{% endif -%}
+    </dl>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Контакти смугою",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Телефон, email, адреса й соцмережі беруться з налаштувань теми."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Контакти смугою"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

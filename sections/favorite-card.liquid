@@ -1,5 +1,5 @@
 {%- comment -%} Картка для сторінки «Обране»: її запитує orii.js через ?section_id=favorite-card {%- endcomment -%}
-{%- if product %}{% render 'product-card', product: product %}{% endif -%}
+{%- if product %}{% render 'product-card', product: product, action: true %}{% endif -%}
 
 {% schema %}
 { "name": "Картка обраного", "enabled_on": { "templates": ["product"] } }

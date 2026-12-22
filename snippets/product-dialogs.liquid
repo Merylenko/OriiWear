@@ -1,0 +1,130 @@
+{%- comment -%}
+  Вікна сторінки товару: розміри, фото, відгук, «повідомити про наявність».
+  Відгук і запит надходять листом на пошту магазину через стандартну форму Shopify.
+  Параметри: product, current, chart_text
+{%- endcomment -%}
+{%- capture mini -%}
+  <div class="row g12 mini">
+    {%- if product.featured_image %}{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80, 160', sizes: '56px' }}{% endif -%}
+    <p class="b">{{ product.title | escape }}</p>
+  </div>
+{%- endcapture -%}
+
+{%- if chart_text != blank -%}
+  <dialog class="dlg wd" id="dlg-sizes" aria-label="{{ 'sizes.title' | t }}">
+    {%- assign heading = 'sizes.title' | t -%}
+    {% render 'dialog-head', title: heading %}
+    <div class="mb">
+      <p class="mut">{{ 'sizes.units' | t }}{% if product.metafields.custom.fit_note.value != blank %} {{ product.metafields.custom.fit_note.value | escape }}{% endif %}</p>
+      {% render 'size-table', text: chart_text %}
+      <div class="row g12 wrap sb">
+        {%- if settings.sizes_page != blank %}<a class="lnk" href="{{ settings.sizes_page.url }}">{{ 'sizes.how' | t }}</a>{% endif -%}
+        <button class="btn" type="button" data-dialog-close>{{ 'product.choose' | t }}</button>
+      </div>
+    </div>
+  </dialog>
+{%- endif -%}
+
+{%- if product.media.size > 0 -%}
+  <dialog class="pvd" id="dlg-photo" data-viewer aria-label="{{ 'product.viewer' | t }}">
+    <div class="pv">
+      <div class="th">
+        {%- for media in product.media -%}
+          <button type="button" data-photo-thumb="{{ media.id }}" aria-label="{{ 'product.open_photo' | t: n: forloop.index }}">{{ media.preview_image | image_url: width: 220 | image_tag: loading: 'lazy', alt: '', widths: '110, 220', sizes: '96px' }}</button>
+        {%- endfor -%}
+      </div>
+      <div class="pvm">
+        {%- for media in product.media -%}
+          <div class="pvs" data-photo-slide="{{ media.id }}" hidden>
+            {%- if media.media_type == 'image' -%}
+              {{ media | image_url: width: 2400 | image_tag: loading: 'lazy', class: 'big', widths: '600, 1000, 1600, 2400', sizes: '100vw' }}
+            {%- else -%}
+              {{ media | media_tag: class: 'big', controls: true }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+        <span class="s pvc" data-photo-count aria-live="polite"></span>
+        <button class="ic br pvx" type="button" data-dialog-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button>
+        {%- if product.media.size > 1 -%}
+          <button class="ic br pvl" type="button" data-photo-step="-1" aria-label="{{ 'product.photo_prev' | t }}">{% render 'icon', name: 'left' %}</button>
+          <button class="ic br pvr" type="button" data-photo-step="1" aria-label="{{ 'product.photo_next' | t }}">{% render 'icon', name: 'right' %}</button>
+        {%- endif -%}
+      </div>
+    </div>
+  </dialog>
+{%- endif -%}
+
+<dialog class="dlg" id="dlg-review" aria-label="{{ 'reviews.yours' | t }}" data-dialog-hash="review-form">
+  {%- assign heading = 'reviews.yours' | t -%}
+  {% render 'dialog-head', title: heading %}
+  <div class="mb">
+    {{ mini }}
+    {%- form 'contact', id: 'review-form', class: 'col g24' -%}
+      {%- assign success = 'reviews.thanks' | t -%}
+      {% render 'form-status', form: form, success: success %}
+      {%- unless form.posted_successfully? -%}
+        <input type="hidden" name="contact[Тема]" value="{{ 'reviews.subject' | t: title: product.title | escape }}">
+        <input type="hidden" name="contact[Товар]" value="{{ shop.url | append: product.url }}">
+        <fieldset class="fgr rst">
+          <legend>{{ 'reviews.score' | t }}</legend>
+          <div class="row">
+            {%- for i in (1..5) -%}
+              <label><input type="radio" name="contact[Оцінка]" value="{{ i }}"{% if i == 5 %} checked{% endif %}><span class="vh">{{ 'reviews.rating' | t: rating: i }}</span><svg width="36" height="36" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"/></svg></label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+        {%- unless product.has_only_default_variant -%}
+          <fieldset class="fgr">
+            <legend>{{ 'reviews.fit' | t }}</legend>
+            <div class="chips">
+              {%- assign fits = 'small,right,big' | split: ',' -%}
+              {%- for fit in fits -%}
+                {%- assign fit_key = 'reviews.fits.' | append: fit -%}
+                <label class="tl"><input type="radio" name="contact[Посадка]" value="{{ fit_key | t }}"{% if fit == 'right' %} checked{% endif %}><span class="chip">{{ fit_key | t }}</span></label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endunless -%}
+        <label class="fld">{{ 'reviews.text' | t }}<textarea name="contact[body]" required placeholder="{{ 'reviews.placeholder' | t }}"></textarea></label>
+        <div class="g2 k2 two">
+          <label class="fld">{{ 'forms.name' | t }}<input type="text" name="contact[name]" autocomplete="given-name" required></label>
+          <label class="fld">{{ 'reviews.height' | t }}<input type="number" name="contact[Зріст]" inputmode="numeric" min="50" max="230"></label>
+        </div>
+        <label class="fld">{{ 'forms.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required><span class="xs mut">{{ 'reviews.email_note' | t }}</span></label>
+        <button class="btn f" type="submit">{{ 'reviews.send' | t }}</button>
+        <p class="s mut">{{ 'reviews.policy' | t }}</p>
+      {%- endunless -%}
+    {%- endform -%}
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-notify" aria-label="{{ 'product.notify' | t }}" data-dialog-hash="notify-form">
+  {%- assign heading = 'product.notify' | t -%}
+  {% render 'dialog-head', title: heading %}
+  <div class="mb">
+    {{ mini }}
+    {%- form 'contact', id: 'notify-form', class: 'col g24' -%}
+      {%- assign success = 'product.notify_done' | t -%}
+      {% render 'form-status', form: form, success: success %}
+      {%- unless form.posted_successfully? -%}
+        <input type="hidden" name="contact[Тема]" value="{{ 'product.notify_subject' | t: title: product.title | escape }}">
+        <input type="hidden" name="contact[Товар]" value="{{ shop.url | append: product.url }}">
+        {%- unless product.has_only_default_variant -%}
+          <fieldset class="fgr">
+            <legend>{{ 'product.notify_variant' | t }}</legend>
+            <div class="row g8 wrap">
+              {%- for variant in product.variants -%}
+                {%- unless variant.available -%}
+                  <label class="tl"><input type="radio" name="contact[Варіант]" value="{{ variant.title | escape }}" required data-notify-variant="{{ variant.id }}"{% if variant.id == current.id %} checked{% endif %}><span class="sz">{{ variant.title | escape }}</span></label>
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endunless -%}
+        <label class="fld">{{ 'forms.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required></label>
+        <button class="btn f" type="submit">{{ 'product.notify_me' | t }}</button>
+        <p class="s mut">{{ 'product.notify_note' | t }}</p>
+      {%- endunless -%}
+    {%- endform -%}
+  </div>
+</dialog>

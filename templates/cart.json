@@ -2,10 +2,45 @@
   "sections": {
     "main": {
       "type": "main-cart",
+      "blocks": {
+        "a": {
+          "type": "note",
+          "settings": {
+            "icon": "box",
+            "text": "Нова пошта, 1–3 дні"
+          }
+        },
+        "b": {
+          "type": "note",
+          "settings": {
+            "icon": "swap",
+            "text": "Обмін і повернення 14 днів"
+          }
+        },
+        "c": {
+          "type": "note",
+          "settings": {
+            "icon": "shield",
+            "text": "Картка, Apple Pay або післяплата"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
       "settings": {}
+    },
+    "more": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Доповни образ"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "more"
   ]
 }

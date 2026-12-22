@@ -1,0 +1,41 @@
+<div class="w sec">
+  <section class="cta">
+    <div class="col g8"><h2 class="h2">{{ section.settings.title | escape }}</h2><p>{{ section.settings.text | escape }}</p></div>
+    <div class="row wrap g12 ctab">
+      {%- if settings.instagram != blank %}<a class="btn l" href="{{ settings.instagram }}">{{ 'contact.instagram' | t }}</a>{% endif -%}
+      {%- if settings.telegram != blank %}<a class="btn lo" href="{{ settings.telegram }}">Telegram</a>{% endif -%}
+      {%- if settings.instagram == blank and settings.telegram == blank and settings.contacts_page != blank %}<a class="btn l" href="{{ settings.contacts_page.url }}">{{ 'footer.contacts' | t }}</a>{% endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Заклик написати",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Не знайшли відповіді?"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Текст",
+      "default": "Напишіть нам. Допоможемо з розміром, тканиною чи доставкою."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Заклик написати"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

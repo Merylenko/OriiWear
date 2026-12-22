@@ -1,0 +1,39 @@
+{%- liquid
+  assign privacy_url = shop.privacy_policy.url
+  if settings.privacy_page != blank
+    assign privacy_url = settings.privacy_page.url
+  endif
+-%}
+{%- if section.settings.enabled -%}
+  <div class="ck" role="region" aria-label="{{ 'cookies.label' | t }}" data-cookies hidden>
+    <div class="ckt">
+      <p class="t">{{ 'cookies.title' | t }}</p>
+      <p class="s mut">{{ 'cookies.text' | t }}{% if privacy_url != blank %} <a class="ia" href="{{ privacy_url }}">{{ 'cookies.more' | t }}</a>{% endif %}</p>
+    </div>
+    <div class="row wrap g12">
+      <button class="btn o" type="button" data-dialog="dlg-cookies">{{ 'cookies.settings' | t }}</button>
+      <button class="btn" type="button" data-consent="none">{{ 'cookies.required_only' | t }}</button>
+      <button class="btn" type="button" data-consent="all">{{ 'cookies.accept' | t }}</button>
+    </div>
+  </div>
+  <dialog class="dlg" id="dlg-cookies" aria-label="{{ 'cookies.settings_title' | t }}">
+    {%- assign heading = 'cookies.settings_title' | t -%}
+    {% render 'dialog-head', title: heading %}
+    <form class="mb" data-cookie-form>
+      <div>
+        <div class="ckr"><div><p class="b">{{ 'cookies.required' | t }}</p><p class="s mut">{{ 'cookies.required_text' | t }}</p></div><span class="s mut">{{ 'cookies.always' | t }}</span></div>
+        <label class="ckr"><span><b>{{ 'cookies.analytics' | t }}</b><span class="s mut">{{ 'cookies.analytics_text' | t }}</span></span><input class="swi" type="checkbox" role="switch" name="analytics"></label>
+        <label class="ckr"><span><b>{{ 'cookies.marketing' | t }}</b><span class="s mut">{{ 'cookies.marketing_text' | t }}</span></span><input class="swi" type="checkbox" role="switch" name="marketing"></label>
+      </div>
+      <div class="row wrap g12"><button class="btn" type="submit">{{ 'cookies.save' | t }}</button><button class="btn o" type="button" data-consent="all">{{ 'cookies.accept' | t }}</button></div>
+    </form>
+  </dialog>
+  <script src="{{ 'cookies.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Банер cookie",
+  "settings": [ { "type": "checkbox", "id": "enabled", "label": "Показувати банер теми", "default": true, "info": "Вимкніть стандартний банер Shopify у Settings → Customer privacy, щоб їх не було два." } ]
+}
+{% endschema %}

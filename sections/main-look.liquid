@@ -1,0 +1,73 @@
+<div class="w">
+  {%- assign parent = section.settings.lookbook -%}
+  {% render 'breadcrumbs', title: collection.title, parent: parent, plain: true %}
+  <div class="sp lkw">
+    <div class="col g24">
+      {%- if collection.image %}{{ collection.image | image_url: width: 1800 | image_tag: loading: 'eager', class: 'ph lkm', widths: '400, 800, 1200, 1800', sizes: '(max-width: 860px) 100vw, 800px' }}{% else %}<span class="slot lkm">{{ 'looks.photo' | t }}</span>{% endif -%}
+      {%- assign photos = collection.metafields.custom.photos.value -%}
+      {%- if photos.count > 0 -%}
+        <div class="g2 k2 lkp">{% for photo in photos %}{{ photo | image_url: width: 900 | image_tag: loading: 'lazy', class: 'ph', widths: '300, 600, 900', sizes: '(max-width: 860px) 50vw, 390px' }}{% endfor %}</div>
+      {%- endif -%}
+    </div>
+    <form class="col g24 lks" action="{{ routes.cart_add_url }}" method="post" data-add-look data-currency="{{ shop.currency }}">
+      <div class="col g12"><h1 class="h1 pti">{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="mut rte">{{ collection.description }}</div>{% endif %}</div>
+      {%- assign sum = 0 -%}
+      <ul>
+        {%- for item in collection.products -%}
+          {%- liquid
+            assign chosen = item.first_available_variant
+            if chosen
+              assign sum = sum | plus: chosen.price
+            endif
+          -%}
+          <li class="li" data-look-item>
+            <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">{% if item.featured_image %}{% render 'product-image', image: item.featured_image, loading: 'lazy', class: 'lim', widths: '112, 224, 336', sizes: '112px', alt: '' %}{% else %}<span class="slot lim"></span>{% endif %}</a>
+            <div class="col g12">
+              <div class="row sb top0"><a class="lit" href="{{ item.url }}">{{ item.title | escape }}</a><b>{{ item.price | money_without_trailing_zeros }}</b></div>
+              {%- if chosen == nil -%}
+                <p class="s mut">{{ 'product.sold_out' | t }}</p>
+              {%- elsif item.has_only_default_variant -%}
+                <input type="hidden" value="{{ chosen.id }}"><p class="s mut">{{ 'looks.one_size' | t }}</p>
+              {%- elsif item.options.size == 1 -%}
+                <fieldset class="fgr"><legend class="vh">{{ item.title | escape }}: {{ item.options.first | escape }}</legend><div class="row g8 wrap">
+                  {%- for variant in item.variants -%}
+                    <label class="tl"><input type="radio" name="look-{{ item.id }}" value="{{ variant.id }}"{% if variant.id == chosen.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}><span class="sz{% unless variant.available %} no{% endunless %}">{{ variant.title | escape }}</span></label>
+                  {%- endfor -%}
+                </div></fieldset>
+              {%- else -%}
+                <label class="fld"><span class="vh">{{ item.title | escape }}: {{ item.options | join: ', ' | escape }}</span><select>
+                  {%- for variant in item.variants %}<option value="{{ variant.id }}"{% if variant.id == chosen.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>{% endfor -%}
+                </select></label>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="sand col">
+        <div class="sum tot"><span>{{ 'looks.total' | t }}</span><span>{{ sum | money_without_trailing_zeros }}</span></div>
+        <button class="btn f" type="submit"{% if sum == 0 %} disabled{% endif %}>{{ 'looks.add' | t }}</button>
+        <p class="al" role="alert" data-form-error hidden></p>
+        <p class="s mut">{{ 'looks.note' | t }}</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Окремий образ",
+  "settings": [
+    {
+      "type": "page",
+      "id": "lookbook",
+      "label": "Сторінка лукбуків для крихт"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

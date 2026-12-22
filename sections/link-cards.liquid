@@ -1,0 +1,44 @@
+{%- assign links = section.settings.menu.links -%}
+{%- if links.size > 0 -%}
+  <section class="w sec">
+    <div class="hd"><h2 class="h2">{{ section.settings.title | escape }}</h2></div>
+    <ul class="g3 k2">
+      {%- for link in links -%}
+        {%- unless link.url == collection.url and collection -%}
+          <li><a class="card row sb lkc" href="{{ link.url }}"><span class="h3">{{ link.title | escape }}</span><span class="red d">{% render 'icon', name: 'arr', px: 20 %}</span></a></li>
+        {%- endunless -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Посилання картками",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Вишивки регіонів"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Меню",
+      "info": "Без меню блок не показується."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Посилання картками"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

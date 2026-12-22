@@ -1,0 +1,59 @@
+{%- if section.settings.looks.count > 0 -%}
+  <section class="w sec">
+    {%- if section.settings.lines -%}
+      <div class="lkh"><hr class="hr d"><h2 class="h2">{{ section.settings.title | escape }}</h2><hr class="hr d"></div>
+    {%- else -%}
+      <div class="hd"><h2 class="h2">{{ section.settings.title | escape }}</h2>{% if section.settings.link != blank %}<a class="lnk" href="{{ section.settings.link }}">{{ 'looks.all' | t }}</a>{% endif %}</div>
+    {%- endif -%}
+    <ul class="g3">
+      {%- for look in section.settings.looks -%}
+        {%- unless collection and look.handle == collection.handle %}{% render 'look-card', look: look %}{% endunless -%}
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- elsif request.design_mode -%}
+  <div class="w sec"><p class="card mut">{{ 'looks.setup' | t }}</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Образи",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Зимова колекція"
+    },
+    {
+      "type": "collection_list",
+      "id": "looks",
+      "label": "Образи",
+      "limit": 12,
+      "info": "Кожен образ це колекція з шаблоном look: фото, опис і речі з нього."
+    },
+    {
+      "type": "checkbox",
+      "id": "lines",
+      "label": "Заголовок по центру з лініями",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Посилання «Усі лукбуки»"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Образи"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}
