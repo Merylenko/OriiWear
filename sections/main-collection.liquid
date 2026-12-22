@@ -65,7 +65,7 @@
 
   <div{% if is_all %} data-rail{% endif %}>
     <div class="row sb endb wrap cth">
-      {% if embedded %}<h2 class="h2">{{ 'regions.catalog' | t: title: title | escape }}</h2>{% else %}<h1 class="h1">{{ title | escape }}</h1>{% endif %}
+      {% if embedded %}<h2 class="h2">{{ section.settings.embedded_title | default: title | escape }}</h2>{% else %}<h1 class="h1">{{ title | escape }}</h1>{% endif %}
       <div class="row g24">
         <span class="mut" data-part="count" role="status">{{ 'collection.models' | t: count: collection.products_count }}</span>
         {%- if is_all and section.blocks.size > 0 -%}
@@ -228,6 +228,11 @@
       "label": "Частина іншої сторінки",
       "default": false,
       "info": "Без крихт і вкладок, заголовок менший. Так каталог стоїть на сторінці регіону."
+    },
+    {
+      "type": "text",
+      "id": "embedded_title",
+      "label": "Заголовок для вбудованого каталогу"
     },
     {
       "type": "header",

@@ -1,0 +1,131 @@
+<section class="w sec">
+  <h2 class="h2 vlh">{{ section.settings.title | escape }}</h2>
+  <ul class="g3">
+    {%- for block in section.blocks -%}
+      <li class="col g12" {{ block.shopify_attributes }}>
+        {%- if block.settings.image -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'ph mtf', widths: '400, 900', sizes: '(max-width: 860px) 100vw, 411px' }}
+        {%- else -%}
+          <span class="mtf mto1" style="background:{{ block.settings.bg }}"><img src="{{ 'orn-' | append: block.settings.ornament | append: '.svg' | asset_url }}" alt="" width="150" height="150" loading="lazy"></span>
+        {%- endif -%}
+        <h3 class="h3">{{ block.settings.title | escape }}</h3>
+        <p class="s mut">{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Орнаменти",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Орнаменти й кольори"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "motif",
+      "name": "Мотив",
+      "settings": [
+        {
+          "type": "select",
+          "id": "ornament",
+          "label": "Малюнок",
+          "default": "romb",
+          "options": [
+            {
+              "value": "romb",
+              "label": "Ромб"
+            },
+            {
+              "value": "rohy",
+              "label": "Баранячі роги"
+            },
+            {
+              "value": "kryvulka",
+              "label": "Кривулька"
+            },
+            {
+              "value": "smereka",
+              "label": "Смерека"
+            },
+            {
+              "value": "kvitka",
+              "label": "Квітка"
+            },
+            {
+              "value": "hilka",
+              "label": "Ламана гілка"
+            },
+            {
+              "value": "tulip",
+              "label": "Тюльпан"
+            },
+            {
+              "value": "star",
+              "label": "Зірка-сорокаклинець"
+            },
+            {
+              "value": "deer",
+              "label": "Олень"
+            },
+            {
+              "value": "field",
+              "label": "Засіяне поле"
+            },
+            {
+              "value": "zirka",
+              "label": "Восьмикутна зірка"
+            },
+            {
+              "value": "kolos",
+              "label": "Колос"
+            },
+            {
+              "value": "sonce",
+              "label": "Сонце"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Колір тла",
+          "default": "#812800"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Фото замість малюнка"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Назва"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Пояснення"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [
+    {
+      "name": "Орнаменти"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

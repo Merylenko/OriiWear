@@ -460,3 +460,6 @@ mark{background:none;color:inherit;font-weight:600}
 .r .sfl input:focus-visible{outline:0}
 .sfl:focus-within{box-shadow:0 2px #812800}
 .ckr:first-child{border-top:0;padding-top:0}
+.mto1{display:grid;place-items:center;border-radius:16px}
+.mto1 img{height:56%;width:auto}
+span.mtf{aspect-ratio:4/3}

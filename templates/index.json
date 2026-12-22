@@ -6,7 +6,12 @@
     },
     "intro": {
       "type": "brand-intro",
-      "settings": {}
+      "settings": {
+        "title": "ORIЇ: вишивка, у якої є адреса",
+        "text": "<p>Колись за рукавом сорочки впізнавали село. Космач світився помаранчевим, Решетилівка шила білим по білому, Борщів любив чорне. Ми збираємо вишиванки та прикраси з різних куточків України й розповідаємо, звідки кожен узір.</p>",
+        "link_label": "Наша історія",
+        "link": "/pages/about"
+      }
     },
     "categories": {
       "type": "categories",
@@ -99,7 +104,9 @@
     },
     "regions": {
       "type": "photo-banner",
-      "settings": {}
+      "settings": {
+        "text": "Гуцульське помаранчеве, полтавське біле, подільське чорне. Оберіть вишивку свого краю."
+      }
     },
     "service": {
       "type": "service-strip",
@@ -191,54 +198,6 @@
             "parcels": 9,
             "cities": "Токіо, Осака"
           }
-        },
-        "r1": {
-          "type": "review",
-          "settings": {
-            "country": "ua",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
-        },
-        "r2": {
-          "type": "review",
-          "settings": {
-            "country": "ua",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
-        },
-        "r3": {
-          "type": "review",
-          "settings": {
-            "country": "us",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
-        },
-        "r4": {
-          "type": "review",
-          "settings": {
-            "country": "gb",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
-        },
-        "r5": {
-          "type": "review",
-          "settings": {
-            "country": "bg",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
-        },
-        "r6": {
-          "type": "review",
-          "settings": {
-            "country": "jp",
-            "text": "[Текст відгуку]",
-            "author": "[Ім’я, місто]"
-          }
         }
       },
       "block_order": [
@@ -246,13 +205,7 @@
         "us",
         "gb",
         "bg",
-        "jp",
-        "r1",
-        "r2",
-        "r3",
-        "r4",
-        "r5",
-        "r6"
+        "jp"
       ],
       "settings": {}
     }
