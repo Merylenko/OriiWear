@@ -1,5 +1,5 @@
 {%- comment -%}
-  Картка товару. Параметри: product (без нього малюється заготовка), lazy.
+  Картка товару. Параметри: product (без нього малюється заготовка), lazy, show_type (тип товару над назвою).
   Бейдж: немає в наявності, знижка або текст із метаполя custom.badge.
 {%- endcomment -%}
 {%- liquid
@@ -12,7 +12,7 @@
   if product and product.available == false
     assign badge = 'product.sold_out' | t
   elsif product.compare_at_price > product.price
-    assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+    assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | floor
     if off > 0
       assign badge = '−' | append: off | append: ' %'
       assign badge_class = 'sale'
@@ -40,6 +40,7 @@
       </button>
     {%- endif -%}
   </div>
+  {%- if show_type and product.type != blank %}<p class="xs mut ptype">{{ product.type | escape }}</p>{% endif %}
   <div class="pt">
     {%- if product -%}
       <h3 class="pn"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>

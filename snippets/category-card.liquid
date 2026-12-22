@@ -1,0 +1,19 @@
+{%- comment -%} Кольорова плашка розділу для стрічки. Параметри: block {%- endcomment -%}
+{%- liquid
+  assign target = block.settings.collection
+  assign title = block.settings.title | default: target.title
+  if title == blank
+    assign title = 'sections.category' | t
+  endif
+  assign count_key = 'collection.' | append: block.settings.unit
+-%}
+<li {{ block.shopify_attributes }}>
+  <a class="cat" href="{{ target.url | default: routes.collections_url }}" style="background:{{ block.settings.bg }};color:{{ block.settings.fg }}">
+    {%- if block.settings.ornament != 'none' %}<img class="or or-{{ block.settings.ornament }}" src="{{ 'orn-' | append: block.settings.ornament | append: '.svg' | asset_url }}" alt="" width="108" height="108" loading="lazy">{% endif -%}
+    <span class="ctx">
+      <span class="h3">{{ title | escape }}</span>
+      {%- if target.products_count > 0 %}<span class="s">{{ count_key | t: count: target.products_count }}</span>{% endif -%}
+    </span>
+    <span class="go" style="background:{{ block.settings.bg }}">{% render 'icon', name: 'arr', px: 18 %}</span>
+  </a>
+</li>

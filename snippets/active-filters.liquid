@@ -1,0 +1,24 @@
+{%- comment -%} Вибрані фільтри з хрестиками. Параметри: collection {%- endcomment -%}
+<ul class="chips afl" aria-label="{{ 'collection.active' | t }}">
+  {%- for filter in collection.filters -%}
+    {%- for value in filter.active_values -%}
+      {%- liquid
+        assign name = value.label
+        if filter.param_name contains 'filter.v.option'
+          assign name = filter.label | append: ' ' | append: value.label
+        endif
+      -%}
+      <li><a class="chip" href="{{ value.url_to_remove }}" data-catalog-link aria-label="{{ 'collection.remove' | t: name: name | escape }}">{{ name | escape }} {% render 'icon', name: 'x', px: 16 %}</a></li>
+    {%- endfor -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+        {%- liquid
+          assign from = filter.min_value.value | default: 0 | money_without_trailing_zeros
+          assign to = filter.max_value.value | default: filter.range_max | money_without_trailing_zeros
+        -%}
+        <li><a class="chip" href="{{ filter.url_to_remove }}" data-catalog-link aria-label="{{ 'collection.remove' | t: name: filter.label | escape }}">{{ 'collection.price_chip' | t: from: from, to: to }} {% render 'icon', name: 'x', px: 16 %}</a></li>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <li><a class="lnk s" href="{{ collection.url }}" data-catalog-link>{{ 'collection.reset_all' | t }}</a></li>
+</ul>

@@ -131,9 +131,7 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('focusin', (event) => {
   if (openTrigger && !event.target.closest('.hdr-sec')) closeMega();
 });
-document.addEventListener('change', (event) => {
-  if (event.target.matches('[data-autosubmit]')) event.target.form.requestSubmit();
-});
+document.addEventListener('orii:content', (event) => paintFavorites(event.detail));
 matchMedia('(min-width: 861px)').addEventListener('change', () => {
   closeMega();
   document.querySelector('[data-menu]')?.close();

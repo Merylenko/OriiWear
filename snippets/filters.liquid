@@ -1,0 +1,63 @@
+{%- comment -%}
+  Форма фільтрів. Набір фільтрів задає додаток Shopify Search & Discovery.
+  Опції варіантів (розмір, зріст) малюються плитками, кольори зі зразками кружечками, решта списком.
+  Параметри: collection, active_count
+{%- endcomment -%}
+<form class="col g24 flt" id="catalog-form" action="{{ collection.url }}" method="get" data-catalog-form data-part="form">
+  {%- if active_count > 0 %}<div class="fact">{% render 'active-filters', collection: collection %}</div>{% endif -%}
+  {%- for filter in collection.filters -%}
+    {%- assign group = forloop.index -%}
+    <fieldset class="fgr">
+      {%- if filter.type == 'price_range' -%}
+        {%- liquid
+          assign top = filter.range_max | divided_by: 100.0 | ceil
+          assign from = ''
+          assign to = ''
+          if filter.min_value.value != nil
+            assign from = filter.min_value.value | divided_by: 100
+          endif
+          if filter.max_value.value != nil
+            assign to = filter.max_value.value | divided_by: 100
+          endif
+        -%}
+        <legend>{{ 'collection.price' | t: currency: cart.currency.symbol }}</legend>
+        <div class="prs" data-price style="--a:{{ from | default: 0 | times: 100.0 | divided_by: top }}%;--b:{{ to | default: top | times: 100.0 | divided_by: top }}%">
+          <div class="prt">
+            <input type="range" min="0" max="{{ top }}" value="{{ from | default: 0 }}" data-price-range="from" aria-label="{{ 'collection.price_min' | t }}">
+            <input type="range" min="0" max="{{ top }}" value="{{ to | default: top }}" data-price-range="to" aria-label="{{ 'collection.price_max' | t }}">
+          </div>
+          <div class="row g12">
+            <label class="fld">{{ 'collection.price_from' | t }}<input id="f-{{ group }}-from" type="number" inputmode="numeric" min="0" max="{{ top }}" name="{{ filter.min_value.param_name }}" value="{{ from }}" placeholder="0" data-price-input="from"></label>
+            <label class="fld">{{ 'collection.price_to' | t }}<input id="f-{{ group }}-to" type="number" inputmode="numeric" min="0" max="{{ top }}" name="{{ filter.max_value.param_name }}" value="{{ to }}" placeholder="{{ top }}" data-price-input="to"></label>
+          </div>
+        </div>
+      {%- else -%}
+        <legend>{{ filter.label | escape }}</legend>
+        {%- assign tiles = false -%}
+        {%- if filter.param_name contains 'filter.v.option' or filter.presentation == 'swatch' %}{% assign tiles = true %}{% endif -%}
+        <div class="{% if tiles %}row wrap g8{% endif %}">
+          {%- for value in filter.values -%}
+            {%- liquid
+              assign off = false
+              if value.count == 0 and value.active == false
+                assign off = true
+              endif
+            -%}
+            {%- capture input -%}
+              <input id="f-{{ group }}-{{ forloop.index }}" type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if off %} disabled{% endif %}>
+            {%- endcapture -%}
+            {%- if value.swatch.color -%}
+              <label class="tl" title="{{ value.label | escape }}">{{ input }}<span class="clr"><i style="background:{{ value.swatch.color }}"></i></span><span class="vh">{{ value.label | escape }}</span></label>
+            {%- elsif tiles -%}
+              <label class="tl">{{ input }}<span class="sz">{{ value.label | escape }}</span></label>
+            {%- else -%}
+              <label class="chk{% if off %} off{% endif %}">{{ input }}<span>{{ value.label | escape }}</span><span class="mut s">{{ value.count }}</span></label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </fieldset>
+  {%- endfor -%}
+  <noscript><button class="btn f" type="submit">{{ 'collection.apply' | t }}</button></noscript>
+  <a class="btn o f d" href="{{ collection.url }}" data-catalog-link>{{ 'collection.reset_filters' | t }}</a>
+</form>

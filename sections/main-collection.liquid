@@ -1,56 +1,346 @@
+{%- liquid
+  assign is_all = false
+  if collection.handle == 'all'
+    assign is_all = true
+  endif
+  assign catalog_link = nil
+  assign tab = nil
+  for link in section.settings.menu.links
+    if link.type == 'catalog_link' or link.type == 'collections_link'
+      assign catalog_link = link
+      break
+    endif
+  endfor
+  for link in catalog_link.links
+    if link.type == 'collection_link'
+      if link.url == collection.url or link.child_active
+        assign tab = link
+        break
+      endif
+    endif
+  endfor
+  assign title = collection.title
+  if is_all
+    assign title = 'general.all_catalog' | t
+  endif
+-%}
 {%- paginate collection.products by section.settings.per_page -%}
-<div class="w">
-  <div class="ph1 col g12">
-    <h1 class="h1">{% if collection.handle == 'all' %}{{ 'collection.all' | t }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
-    {%- if collection.description != blank %}<div class="lead rte">{{ collection.description }}</div>{% endif -%}
-    <p class="mut">{{ 'collection.models' | t: count: collection.products_count }}</p>
-  </div>
-  <form class="bar" action="{{ collection.url }}" method="get">
-    {%- if collection.filters.size > 0 -%}
-      <details class="fdet"{% for filter in collection.filters %}{% if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %} open{% break %}{% endif %}{% endfor %}>
-        <summary class="chip">{% render 'icon', name: 'filter', px: 18 %} {{ 'collection.filters' | t }}</summary>
-        <div class="fpan">
-          {%- for filter in collection.filters -%}
-            <fieldset class="acc nb">
-              <legend class="b">{{ filter.label | escape }}</legend>
-              {%- if filter.type == 'price_range' -%}
-                <div class="row g12">
-                  <label class="fld">{{ 'collection.price_from' | t }}<input type="number" min="0" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"></label>
-                  <label class="fld">{{ 'collection.price_to' | t }}<input type="number" min="0" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"></label>
-                </div>
-              {%- else -%}
-                {%- for value in filter.values -%}
-                  <label class="chk"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}><span>{{ value.label | escape }}</span><span class="mut s">{{ value.count }}</span></label>
-                {%- endfor -%}
-              {%- endif -%}
-            </fieldset>
-          {%- endfor -%}
-          <div class="row g12"><button class="btn" type="submit">{{ 'collection.apply' | t }}</button><a class="lnk" href="{{ collection.url }}">{{ 'collection.reset' | t }}</a></div>
-        </div>
-      </details>
-    {%- endif -%}
-    <label class="fld">{{ 'collection.sort' | t }}
-      <select name="sort_by" data-autosubmit>
-        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-        {%- for option in collection.sort_options %}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor -%}
-      </select>
-    </label>
-  </form>
-  {%- if collection.products.size > 0 -%}
-    <div class="g4">
-      {%- for product in collection.products -%}
-        {%- assign lazy = true -%}
-        {%- if forloop.index <= 4 %}{% assign lazy = false %}{% endif -%}
-        {% render 'product-card', product: product, lazy: lazy %}
+{%- liquid
+  assign active_count = 0
+  assign last_label = ''
+  assign last_url = ''
+  for filter in collection.filters
+    for value in filter.active_values
+      assign active_count = active_count | plus: 1
+      assign last_label = value.label
+      assign last_url = value.url_to_remove
+    endfor
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+        assign last_label = filter.label
+        assign last_url = filter.url_to_remove
+      endif
+    endif
+  endfor
+-%}
+<div class="w" data-catalog data-section="{{ section.id }}">
+  {% render 'breadcrumbs', title: title, parent: tab, catalog: is_all %}
+
+  {%- unless is_all or catalog_link.links.size == 0 -%}
+    <nav class="tabs scr" aria-label="{{ 'collection.sections' | t }}">
+      <a href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>
+      {%- for link in catalog_link.links -%}
+        {%- if link.type == 'collection_link' -%}
+          <a href="{{ link.url }}"{% if link.url == tab.url %} class="on"{% endif %}{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endif -%}
       {%- endfor -%}
+    </nav>
+  {%- endunless -%}
+
+  <div{% if is_all %} data-rail{% endif %}>
+    <div class="row sb endb wrap cth">
+      <h1 class="h1">{{ title | escape }}</h1>
+      <div class="row g24">
+        <span class="mut" data-part="count" role="status">{{ 'collection.models' | t: count: collection.products_count }}</span>
+        {%- if is_all and section.blocks.size > 0 -%}
+          <div class="row g8 d" data-rail-nav hidden>
+            <button class="ic br" type="button" data-rail-go="-1" aria-label="{{ 'sections.rail_prev' | t }}">{% render 'icon', name: 'left' %}</button>
+            <button class="ic br" type="button" data-rail-go="1" aria-label="{{ 'sections.rail_next' | t }}">{% render 'icon', name: 'right' %}</button>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
-    {% render 'pagination', paginate: paginate %}
-  {%- else -%}
-    <p class="lead">{{ 'collection.empty' | t }}</p>
+    {%- if is_all and section.blocks.size > 0 -%}
+      <ul class="rail" data-rail-track>
+        {%- for block in section.blocks -%}
+          {% render 'category-card', block: block %}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  {%- if is_all and section.settings.all_menu.links.size > 0 -%}
+    <nav class="chips scr ctop" aria-label="{{ 'collection.quick' | t }}">
+      <a class="chip on" href="{{ collection.url }}" aria-current="page">{{ 'collection.all_products' | t }}</a>
+      {%- for link in section.settings.all_menu.links %}<a class="chip" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor -%}
+    </nav>
+  {%- elsif tab.links.size > 0 -%}
+    <nav class="chips scr" aria-label="{{ 'collection.subsections' | t }}">
+      <a class="chip{% if tab.url == collection.url %} on{% endif %}" href="{{ tab.url }}"{% if tab.url == collection.url %} aria-current="page"{% endif %}>{{ 'collection.all_short' | t }}</a>
+      {%- for link in tab.links %}<a class="chip{% if link.url == collection.url %} on{% endif %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
+    </nav>
   {%- endif -%}
+
+  <div class="side ctl{% if collection.filters.size == 0 %} nof{% endif %}">
+    {%- if collection.filters.size > 0 -%}
+      <aside class="d card" aria-label="{{ 'collection.filters' | t }}" data-filter-home>
+        {% render 'filters', collection: collection, active_count: active_count %}
+      </aside>
+      <dialog class="fdlg" data-filter-dialog aria-label="{{ 'collection.filters' | t }}">
+        <div class="fdh">
+          <p class="h3">{{ 'collection.filters' | t }}<span data-part="dialog-count">{% if active_count > 0 %} · {{ active_count }}{% endif %}</span></p>
+          <button class="ic" type="button" data-filter-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button>
+        </div>
+        <div class="fdb" data-filter-slot></div>
+        <div class="fdf" data-part="dialog-actions">
+          <a class="btn o" href="{{ collection.url }}" data-catalog-link>{{ 'collection.reset' | t }}</a>
+          <button class="btn" type="button" data-filter-close>{{ 'collection.show' | t: count: collection.products_count }}</button>
+        </div>
+      </dialog>
+    {%- endif -%}
+
+    <div class="col g24 cres">
+      <div class="row sb wrap g12" data-part="toolbar">
+        <div class="d">
+          {%- if active_count > 0 -%}
+            {% render 'active-filters', collection: collection %}
+          {%- else -%}
+            <p class="mut s">{{ 'collection.shown' | t: shown: collection.products.size, total: collection.products_count }}</p>
+          {%- endif -%}
+        </div>
+        {%- if collection.filters.size > 0 -%}
+          <button class="chip fbtn" type="button" data-filter-open aria-haspopup="dialog">{% render 'icon', name: 'filter', px: 18 %} {{ 'collection.filters' | t }}{% if active_count > 0 %} · {{ active_count }}{% endif %}</button>
+        {%- endif -%}
+        <label class="row g8 s srt"><span class="mut d">{{ 'collection.sort' | t }}</span>
+          <select name="sort_by" form="catalog-form" data-default="{{ collection.default_sort_by }}" aria-label="{{ 'collection.sort' | t }}">
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options %}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor -%}
+          </select>
+        </label>
+        {%- if collection.filters.size == 0 %}<form id="catalog-form" action="{{ collection.url }}" method="get" data-catalog-form></form>{% endif -%}
+      </div>
+
+      <div data-part="results">
+        {%- if collection.products.size > 0 -%}
+          <div class="g3 k2 cgrid" data-grid>
+            {%- for product in collection.products -%}
+              {%- assign lazy = true -%}
+              {%- if forloop.index <= 3 %}{% assign lazy = false %}{% endif -%}
+              {% render 'product-card', product: product, lazy: lazy, show_type: is_all %}
+            {%- endfor -%}
+          </div>
+          <div class="col cmore" data-more>
+            {%- assign shown = paginate.current_offset | plus: collection.products.size -%}
+            <p class="s mut" role="status">{{ 'collection.shown' | t: shown: shown, total: collection.products_count }}</p>
+            {%- if paginate.next %}<a class="btn o" href="{{ paginate.next.url }}" data-load-more>{{ 'collection.more' | t }}</a>{% endif -%}
+          </div>
+        {%- elsif active_count > 0 -%}
+          <div class="cempty">
+            <span class="emb"><img src="{{ 'orn-field.svg' | asset_url }}" alt="" width="80" height="80"></span>
+            <h2 class="h2">{{ 'collection.no_match' | t }}</h2>
+            <p class="mut">{{ 'collection.no_match_text' | t }}</p>
+            <div class="row wrap g12">
+              <a class="btn" href="{{ last_url }}" data-catalog-link>{{ 'collection.remove' | t: name: last_label }}</a>
+              {%- if active_count > 1 %}<a class="btn o" href="{{ collection.url }}" data-catalog-link>{{ 'collection.reset_all' | t }}</a>{% endif -%}
+            </div>
+          </div>
+          {%- if section.settings.suggest.products.size > 0 -%}
+            <h2 class="h2 csug">{{ 'collection.similar' | t }}</h2>
+            <div class="g3 k2 cgrid">
+              {%- for product in section.settings.suggest.products limit: 3 -%}
+                {% render 'product-card', product: product %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="cempty">
+            <span class="emb"><img src="{{ 'orn-field.svg' | asset_url }}" alt="" width="80" height="80"></span>
+            <h2 class="h2">{{ 'collection.empty' | t }}</h2>
+            {%- unless is_all %}<a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>{% endunless -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.banner_image -%}
+        <div class="bn cbn">
+          {{ section.settings.banner_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '400, 800, 1200, 2000', sizes: '(max-width: 860px) 100vw, 980px' }}
+          <div class="scrim"></div>
+          <div class="col g12">
+            <h2 class="h1">{{ section.settings.banner_title | escape }}</h2>
+            {%- if section.settings.banner_button != blank and section.settings.banner_link != blank -%}
+              <div><a class="btn l" href="{{ section.settings.banner_link }}">{{ section.settings.banner_button | escape }} {% render 'icon', name: 'arr', px: 18 %}</a></div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if collection.description != blank %}<div class="rte nar cdesc">{{ collection.description }}</div>{% endif -%}
+    </div>
+  </div>
 </div>
 {%- endpaginate -%}
+<script src="{{ 'catalog.js' | asset_url }}" defer></script>
 
 {% schema %}
-{ "name": "Каталог", "settings": [ { "type": "range", "id": "per_page", "label": "Товарів на сторінці", "min": 8, "max": 48, "step": 4, "default": 24 } ] }
+{
+  "name": "Каталог",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Меню каталогу",
+      "default": "main-menu",
+      "info": "Вкладки розділів і підкатегорії беруться з пункту меню, що веде на весь каталог."
+    },
+    {
+      "type": "link_list",
+      "id": "all_menu",
+      "label": "Швидкі посилання на сторінці «Увесь каталог»",
+      "info": "Наприклад: Хіти, Нова колекція, Подарунки."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Товарів на сторінці",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Банер під товарами"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Фото",
+      "info": "Без фото банер не показується."
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "Заголовок",
+      "default": "Нова колекція"
+    },
+    {
+      "type": "text",
+      "id": "banner_button",
+      "label": "Текст кнопки",
+      "default": "Перейти до колекції"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Посилання"
+    },
+    {
+      "type": "header",
+      "content": "Коли фільтри нічого не знайшли"
+    },
+    {
+      "type": "collection",
+      "id": "suggest",
+      "label": "Показати товари з колекції"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Плашка",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Колекція"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Назва",
+          "info": "Якщо порожньо, береться назва колекції."
+        },
+        {
+          "type": "select",
+          "id": "unit",
+          "label": "Як рахувати товари",
+          "default": "models",
+          "options": [
+            {
+              "value": "models",
+              "label": "моделі"
+            },
+            {
+              "value": "items",
+              "label": "вироби"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "ornament",
+          "label": "Орнамент",
+          "default": "tulip",
+          "options": [
+            {
+              "value": "tulip",
+              "label": "Тюльпан"
+            },
+            {
+              "value": "star",
+              "label": "Зірка-сорокаклинець"
+            },
+            {
+              "value": "deer",
+              "label": "Олень"
+            },
+            {
+              "value": "field",
+              "label": "Засіяне поле"
+            },
+            {
+              "value": "zirka",
+              "label": "Восьмикутна зірка"
+            },
+            {
+              "value": "kolos",
+              "label": "Колос"
+            },
+            {
+              "value": "sonce",
+              "label": "Сонце"
+            },
+            {
+              "value": "none",
+              "label": "Без орнаменту"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Колір плашки",
+          "default": "#812800"
+        },
+        {
+          "type": "color",
+          "id": "fg",
+          "label": "Колір тексту",
+          "default": "#FAF7F2"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16
+}
 {% endschema %}
