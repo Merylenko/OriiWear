@@ -1,0 +1,32 @@
+{%- paginate search.results by 24 -%}
+<div class="w">
+  <div class="ph1 col g24">
+    <h1 class="h1">{{ 'search.title' | t }}</h1>
+    <form class="srf" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button class="btn" type="submit">{{ 'search.submit' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      {%- assign terms = search.terms | escape -%}
+      <p class="lead" role="status">{% if search.results_count > 0 %}{{ 'search.results' | t: count: search.results_count, terms: terms }}{% else %}{{ 'search.nothing' | t: terms: terms }}{% endif %}</p>
+    {%- endif -%}
+  </div>
+  {%- if search.results_count > 0 -%}
+    <div class="g4">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}
+          {% render 'product-card', product: item %}
+        {%- else -%}
+          <a class="card" href="{{ item.url }}">{{ item.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Пошук" }
+{% endschema %}

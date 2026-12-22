@@ -1,0 +1,19 @@
+{%- paginate blog.articles by 12 -%}
+<div class="w">
+  <h1 class="h1 ph1">{{ blog.title | escape }}</h1>
+  <div class="g3">
+    {%- for article in blog.articles -%}
+      <article class="col g12">
+        {%- if article.image %}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'ph', widths: '450, 900', sizes: '(max-width: 860px) 100vw, 411px', alt: '' }}{% endif -%}
+        <h2 class="h3"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+        <p class="s mut">{{ article.published_at | time_tag: '%d.%m.%Y' }}</p>
+      </article>
+    {%- endfor -%}
+  </div>
+  {% render 'pagination', paginate: paginate %}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Блог" }
+{% endschema %}

@@ -1,0 +1,50 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<div class="w">
+  <div class="pdp ph1">
+    <div class="pdg">
+      {%- for media in product.media -%}
+        {%- if media.media_type == 'image' -%}
+          {%- liquid
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+          -%}
+          {{ media | image_url: width: 1600 | image_tag: loading: loading, widths: '400, 800, 1200, 1600', sizes: '(max-width: 860px) 100vw, 58vw' }}
+        {%- else -%}
+          {{ media | media_tag }}
+        {%- endif -%}
+      {%- else -%}
+        <span class="slot pcimg">{{ 'product.photo' | t }}</span>
+      {%- endfor -%}
+    </div>
+    <div class="col g24">
+      <h1 class="h1">{{ product.title | escape }}</h1>
+      <p class="tot">
+        {%- if current.compare_at_price > current.price %}<s class="old">{{ current.compare_at_price | money_without_trailing_zeros }}</s> {% endif -%}
+        {{ current.price | money_without_trailing_zeros }}
+      </p>
+      {%- form 'product', product, class: 'col' -%}
+        {%- if form.errors %}<div class="al" role="alert">{{ form.errors | default_errors }}</div>{% endif -%}
+        {%- unless product.has_only_default_variant -%}
+          <label class="fld">{{ product.options | join: ', ' }}
+            <select name="id">
+              {%- for variant in product.variants -%}
+                <option value="{{ variant.id }}"{% if variant == current %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }} · {{ variant.price | money_without_trailing_zeros }}{% unless variant.available %} · {{ 'product.sold_out' | t }}{% endunless %}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ current.id }}">
+        {%- endunless -%}
+        <button class="btn f" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+      {%- endform -%}
+      {%- if product.description != blank %}<div class="rte">{{ product.description }}</div>{% endif -%}
+    </div>
+  </div>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{ "name": "Товар" }
+{% endschema %}

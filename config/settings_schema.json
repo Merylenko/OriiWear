@@ -1,0 +1,24 @@
+[
+  { "name": "theme_info", "theme_name": "ORIЇ", "theme_version": "0.1.0", "theme_author": "OriWear", "theme_documentation_url": "https://github.com/Merylenko/OriiWear", "theme_support_url": "https://github.com/Merylenko/OriiWear/issues" },
+  { "name": "Бренд", "settings": [
+    { "type": "text", "id": "logo_text", "label": "Логотип текстом", "default": "ORIЇ" },
+    { "type": "text", "id": "tagline", "label": "Підпис у футері", "default": "Вишиванки з серця Карпат" },
+    { "type": "image_picker", "id": "favicon", "label": "Іконка сайту", "info": "Квадрат, щонайменше 96 px" },
+    { "type": "image_picker", "id": "share_image", "label": "Картинка для соцмереж", "info": "1200 × 630 px" }
+  ] },
+  { "name": "Контакти", "settings": [
+    { "type": "text", "id": "phone", "label": "Телефон" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "hours", "label": "Графік роботи" },
+    { "type": "page", "id": "contacts_page", "label": "Сторінка контактів" }
+  ] },
+  { "name": "Соцмережі", "settings": [
+    { "type": "text", "id": "instagram", "label": "Instagram", "placeholder": "https://instagram.com/..." },
+    { "type": "text", "id": "tiktok", "label": "TikTok", "placeholder": "https://tiktok.com/@..." },
+    { "type": "text", "id": "telegram", "label": "Telegram", "placeholder": "https://t.me/..." }
+  ] },
+  { "name": "Обране", "settings": [
+    { "type": "checkbox", "id": "favorites", "label": "Показувати сердечка на товарах", "default": true },
+    { "type": "page", "id": "favorites_page", "label": "Сторінка «Обране»", "info": "Створіть сторінку з шаблоном favorites. Доки її не вибрано, сердечка в шапці немає." }
+  ] }
+]

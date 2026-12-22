@@ -1,0 +1,62 @@
+<section class="w sec" data-rail>
+  <div class="hd">
+    <h2 class="h2">{{ section.settings.title | escape }}</h2>
+    <div class="row g24">
+      {%- if section.settings.link_label != blank -%}
+        <a class="lnk" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>
+      {%- endif -%}
+      <div class="row g8 d" data-rail-nav hidden>
+        <button class="ic br" type="button" data-rail-go="-1" aria-label="{{ 'sections.rail_prev' | t }}">{% render 'icon', name: 'left' %}</button>
+        <button class="ic br" type="button" data-rail-go="1" aria-label="{{ 'sections.rail_next' | t }}">{% render 'icon', name: 'right' %}</button>
+      </div>
+    </div>
+  </div>
+  <ul class="rail" data-rail-track>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign target = block.settings.collection
+        assign title = block.settings.title | default: target.title
+        if title == blank
+          assign title = 'sections.category' | t
+        endif
+        assign count_key = 'collection.' | append: block.settings.unit
+      -%}
+      <li {{ block.shopify_attributes }}>
+        <a class="cat" href="{{ target.url | default: routes.collections_url }}" style="background:{{ block.settings.bg }};color:{{ block.settings.fg }}">
+          {%- if block.settings.ornament != 'none' %}<img class="or or-{{ block.settings.ornament }}" src="{{ 'orn-' | append: block.settings.ornament | append: '.svg' | asset_url }}" alt="" width="108" height="108" loading="lazy">{% endif -%}
+          <span class="ctx">
+            <span class="h3">{{ title | escape }}</span>
+            {%- if target.products_count > 0 %}<span class="s">{{ count_key | t: count: target.products_count }}</span>{% endif -%}
+          </span>
+          <span class="go" style="background:{{ block.settings.bg }}">{% render 'icon', name: 'arr', px: 18 %}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Категорії",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Заголовок", "default": "Категорії" },
+    { "type": "text", "id": "link_label", "label": "Текст посилання", "default": "Весь каталог" },
+    { "type": "url", "id": "link", "label": "Посилання", "info": "Якщо порожньо, веде на весь каталог." }
+  ],
+  "blocks": [
+    { "type": "category", "name": "Плашка", "settings": [
+      { "type": "collection", "id": "collection", "label": "Колекція" },
+      { "type": "text", "id": "title", "label": "Назва", "info": "Якщо порожньо, береться назва колекції." },
+      { "type": "select", "id": "unit", "label": "Як рахувати товари", "default": "models", "options": [ { "value": "models", "label": "моделі" }, { "value": "items", "label": "вироби" } ] },
+      { "type": "select", "id": "ornament", "label": "Орнамент", "default": "tulip", "options": [
+        { "value": "tulip", "label": "Тюльпан" }, { "value": "star", "label": "Зірка-сорокаклинець" }, { "value": "deer", "label": "Олень" }, { "value": "field", "label": "Засіяне поле" }, { "value": "zirka", "label": "Восьмикутна зірка" }, { "value": "kolos", "label": "Колос" }, { "value": "sonce", "label": "Сонце" }, { "value": "none", "label": "Без орнаменту" }
+      ] },
+      { "type": "color", "id": "bg", "label": "Колір плашки", "default": "#812800" },
+      { "type": "color", "id": "fg", "label": "Колір тексту", "default": "#FAF7F2" }
+    ] }
+  ],
+  "max_blocks": 16,
+  "presets": [ { "name": "Категорії", "blocks": [ { "type": "category" }, { "type": "category" }, { "type": "category" } ] } ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

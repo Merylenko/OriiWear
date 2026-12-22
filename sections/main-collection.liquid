@@ -1,0 +1,56 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="w">
+  <div class="ph1 col g12">
+    <h1 class="h1">{% if collection.handle == 'all' %}{{ 'collection.all' | t }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
+    {%- if collection.description != blank %}<div class="lead rte">{{ collection.description }}</div>{% endif -%}
+    <p class="mut">{{ 'collection.models' | t: count: collection.products_count }}</p>
+  </div>
+  <form class="bar" action="{{ collection.url }}" method="get">
+    {%- if collection.filters.size > 0 -%}
+      <details class="fdet"{% for filter in collection.filters %}{% if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil %} open{% break %}{% endif %}{% endfor %}>
+        <summary class="chip">{% render 'icon', name: 'filter', px: 18 %} {{ 'collection.filters' | t }}</summary>
+        <div class="fpan">
+          {%- for filter in collection.filters -%}
+            <fieldset class="acc nb">
+              <legend class="b">{{ filter.label | escape }}</legend>
+              {%- if filter.type == 'price_range' -%}
+                <div class="row g12">
+                  <label class="fld">{{ 'collection.price_from' | t }}<input type="number" min="0" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"></label>
+                  <label class="fld">{{ 'collection.price_to' | t }}<input type="number" min="0" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"></label>
+                </div>
+              {%- else -%}
+                {%- for value in filter.values -%}
+                  <label class="chk"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}><span>{{ value.label | escape }}</span><span class="mut s">{{ value.count }}</span></label>
+                {%- endfor -%}
+              {%- endif -%}
+            </fieldset>
+          {%- endfor -%}
+          <div class="row g12"><button class="btn" type="submit">{{ 'collection.apply' | t }}</button><a class="lnk" href="{{ collection.url }}">{{ 'collection.reset' | t }}</a></div>
+        </div>
+      </details>
+    {%- endif -%}
+    <label class="fld">{{ 'collection.sort' | t }}
+      <select name="sort_by" data-autosubmit>
+        {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+        {%- for option in collection.sort_options %}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor -%}
+      </select>
+    </label>
+  </form>
+  {%- if collection.products.size > 0 -%}
+    <div class="g4">
+      {%- for product in collection.products -%}
+        {%- assign lazy = true -%}
+        {%- if forloop.index <= 4 %}{% assign lazy = false %}{% endif -%}
+        {% render 'product-card', product: product, lazy: lazy %}
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {%- else -%}
+    <p class="lead">{{ 'collection.empty' | t }}</p>
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Каталог", "settings": [ { "type": "range", "id": "per_page", "label": "Товарів на сторінці", "min": 8, "max": 48, "step": 4, "default": 24 } ] }
+{% endschema %}

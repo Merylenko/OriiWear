@@ -1,0 +1,11 @@
+{%- comment -%} Перемикач сторінок. Параметри: paginate {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pgn" aria-label="{{ 'general.pagination' | t }}">
+    {%- if paginate.previous %}<a class="chip" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.previous' | t }}</a>{% endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link %}<a class="chip" href="{{ part.url }}">{{ part.title }}</a>
+      {%- else %}<span class="chip{% if part.title == paginate.current_page %} on{% endif %}"{% if part.title == paginate.current_page %} aria-current="page"{% endif %}>{{ part.title }}</span>{% endif -%}
+    {%- endfor -%}
+    {%- if paginate.next %}<a class="chip" href="{{ paginate.next.url }}" rel="next">{{ 'general.next' | t }}</a>{% endif -%}
+  </nav>
+{%- endif -%}

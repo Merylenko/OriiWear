@@ -1,0 +1,269 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "intro": {
+      "type": "brand-intro",
+      "settings": {}
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "women": {
+          "type": "category",
+          "settings": {
+            "title": "Жінкам",
+            "ornament": "tulip",
+            "bg": "#812800",
+            "fg": "#FAF7F2",
+            "unit": "models"
+          }
+        },
+        "men": {
+          "type": "category",
+          "settings": {
+            "title": "Чоловікам",
+            "ornament": "star",
+            "bg": "#53441B",
+            "fg": "#FAF7F2",
+            "unit": "models"
+          }
+        },
+        "kids": {
+          "type": "category",
+          "settings": {
+            "title": "Дітям",
+            "ornament": "deer",
+            "bg": "#BABD92",
+            "fg": "#141414",
+            "unit": "models"
+          }
+        },
+        "jewelry": {
+          "type": "category",
+          "settings": {
+            "title": "Прикраси",
+            "ornament": "field",
+            "bg": "#141414",
+            "fg": "#FAF7F2",
+            "unit": "items"
+          }
+        },
+        "accessories": {
+          "type": "category",
+          "settings": {
+            "title": "Аксесуари",
+            "ornament": "zirka",
+            "bg": "#303C30",
+            "fg": "#FAF7F2",
+            "unit": "items"
+          }
+        },
+        "new": {
+          "type": "category",
+          "settings": {
+            "title": "Новинки",
+            "ornament": "kolos",
+            "bg": "#F8EBD8",
+            "fg": "#141414",
+            "unit": "models"
+          }
+        },
+        "sale": {
+          "type": "category",
+          "settings": {
+            "title": "Розпродаж",
+            "ornament": "sonce",
+            "bg": "#BC3508",
+            "fg": "#FAF7F2",
+            "unit": "models"
+          }
+        }
+      },
+      "block_order": [
+        "women",
+        "men",
+        "kids",
+        "jewelry",
+        "accessories",
+        "new",
+        "sale"
+      ],
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "regions": {
+      "type": "photo-banner",
+      "settings": {}
+    },
+    "service": {
+      "type": "service-strip",
+      "blocks": {
+        "ua": {
+          "type": "item",
+          "settings": {
+            "icon": "box",
+            "color": "red",
+            "title": "Доставка по Україні",
+            "text": "Нова пошта, 1–3 дні"
+          }
+        },
+        "world": {
+          "type": "item",
+          "settings": {
+            "icon": "globe",
+            "color": "gr",
+            "title": "Доставка за кордон",
+            "text": "ЄС, США, Канада: 5–14 днів"
+          }
+        },
+        "returns": {
+          "type": "item",
+          "settings": {
+            "icon": "swap",
+            "color": "cr",
+            "title": "Обмін і повернення",
+            "text": "14 днів після отримання"
+          }
+        },
+        "pay": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "color": "bk",
+            "title": "Безпечна оплата",
+            "text": "Картка, Apple Pay або післяплата"
+          }
+        }
+      },
+      "block_order": [
+        "ua",
+        "world",
+        "returns",
+        "pay"
+      ],
+      "settings": {}
+    },
+    "world": {
+      "type": "world-reviews",
+      "blocks": {
+        "ua": {
+          "type": "country",
+          "settings": {
+            "country": "ua",
+            "parcels": 386,
+            "cities": "Київ, Львів, Одеса, Дніпро, Ужгород"
+          }
+        },
+        "us": {
+          "type": "country",
+          "settings": {
+            "country": "us",
+            "parcels": 42,
+            "cities": "Нью-Йорк, Чикаго, Сан-Франциско"
+          }
+        },
+        "gb": {
+          "type": "country",
+          "settings": {
+            "country": "gb",
+            "parcels": 27,
+            "cities": "Лондон, Манчестер, Единбург"
+          }
+        },
+        "bg": {
+          "type": "country",
+          "settings": {
+            "country": "bg",
+            "parcels": 18,
+            "cities": "Софія, Варна, Бургас"
+          }
+        },
+        "jp": {
+          "type": "country",
+          "settings": {
+            "country": "jp",
+            "parcels": 9,
+            "cities": "Токіо, Осака"
+          }
+        },
+        "r1": {
+          "type": "review",
+          "settings": {
+            "country": "ua",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "country": "ua",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "country": "us",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "country": "gb",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "country": "bg",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "country": "jp",
+            "text": "[Текст відгуку]",
+            "author": "[Ім’я, місто]"
+          }
+        }
+      },
+      "block_order": [
+        "ua",
+        "us",
+        "gb",
+        "bg",
+        "jp",
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "categories",
+    "bestsellers",
+    "regions",
+    "service",
+    "world"
+  ]
+}

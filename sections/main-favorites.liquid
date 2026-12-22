@@ -1,0 +1,13 @@
+<div class="w" data-favorites-page data-products-url="{{ routes.root_url | append: '/products' | replace: '//', '/' }}">
+  <h1 class="h1 ph1">{{ 'favorites.title' | t }}</h1>
+  <p class="mut" data-favorites-loading role="status">{{ 'favorites.loading' | t }}</p>
+  <div class="col g24" data-favorites-empty hidden>
+    <p class="lead">{{ 'favorites.empty' | t }}</p>
+    <div><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.to_catalog' | t }}</a></div>
+  </div>
+  <div class="g4" data-favorites-grid></div>
+</div>
+
+{% schema %}
+{ "name": "Обране" }
+{% endschema %}

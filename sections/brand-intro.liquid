@@ -1,0 +1,25 @@
+<section class="w secs">
+  <div class="g2 bi">
+    <h2 class="h2">{{ section.settings.title | escape }}</h2>
+    <div class="col">
+      {%- if section.settings.text != blank %}<div class="lead rte">{{ section.settings.text }}</div>{% endif -%}
+      {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+        <div><a class="lnk" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Коротко про бренд",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Заголовок", "default": "ORIЇ — вишиванки, які створюють майстрині Карпат" },
+    { "type": "richtext", "id": "text", "label": "Текст", "default": "<p>Розкажіть у двох-трьох реченнях про орнаменти різних регіонів України та ручну роботу.</p>" },
+    { "type": "text", "id": "link_label", "label": "Текст посилання", "default": "Наша історія" },
+    { "type": "url", "id": "link", "label": "Посилання", "info": "Без посилання рядок не показується." }
+  ],
+  "presets": [ { "name": "Коротко про бренд" } ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

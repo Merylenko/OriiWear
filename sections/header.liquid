@@ -1,0 +1,136 @@
+{%- assign cart_label = 'cart.label' | t: count: cart.item_count -%}
+<header class="hdr">
+  <button class="ic brg" type="button" data-menu-open aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
+  <a class="logo" href="{{ routes.root_url }}">{{ settings.logo_text | default: shop.name | escape }}</a>
+  <nav class="nav" aria-label="{{ 'general.main_menu' | t }}">
+    {%- for link in section.settings.menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <a href="{{ link.url }}" role="button" data-mega="mega-{{ forloop.index }}" aria-expanded="false" aria-controls="mega-{{ forloop.index }}">{{ link.title | escape }} {% render 'icon', name: 'down', px: 16, weight: 2 %}</a>
+      {%- else -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+  <div class="acts">
+    <a class="ic" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    {%- if settings.favorites and settings.favorites_page != blank -%}
+      <a class="ic hf" href="{{ settings.favorites_page.url }}" aria-label="{{ 'general.favorites' | t }}">{% render 'icon', name: 'heart' %}<span class="cnt" data-fav-count hidden></span></a>
+    {%- endif -%}
+    <a class="ic" href="{{ routes.cart_url }}" aria-label="{{ cart_label }}">
+      {%- render 'icon', name: 'bag' -%}
+      {%- if cart.item_count > 0 %}<span class="cnt" aria-hidden="true">{{ cart.item_count }}</span>{% endif -%}
+    </a>
+  </div>
+</header>
+
+{%- for link in section.settings.menu.links -%}
+  {%- if link.links.size > 0 -%}
+    {%- liquid
+      assign has_plain = false
+      for child in link.links
+        if child.links.size == 0
+          assign has_plain = true
+        endif
+      endfor
+    -%}
+    <div class="mega" id="mega-{{ forloop.index }}" hidden>
+      <div class="mgrid">
+        {%- if has_plain -%}
+          <div class="mcol">
+            <p class="h3">{{ link.title | escape }}</p>
+            <ul>
+              {%- for child in link.links -%}
+                {%- if child.links.size == 0 %}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{% endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        {%- for child in link.links -%}
+          {%- if child.links.size > 0 -%}
+            <div class="mcol">
+              <p class="h3"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+              <ul>
+                {%- for item in child.links %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.menu_item == link.title -%}
+            <a class="promo" href="{{ block.settings.link | default: link.url }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image -%}
+                {{ block.settings.image | image_url: width: 760 | image_tag: loading: 'lazy', widths: '380, 760', sizes: '380px', alt: '' }}
+              {%- endif -%}
+              <span class="h3">{{ block.settings.title | escape }}</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if link.type == 'catalog_link' or link.type == 'collections_link' -%}
+        <div class="mall"><a class="btn o" href="{{ link.url }}">{{ 'general.all_catalog' | t }} {% render 'icon', name: 'arr', px: 18 %}</a></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endfor -%}
+<div class="mdim" data-mega-dim hidden></div>
+
+<dialog class="mm" data-menu aria-label="{{ 'general.menu' | t }}">
+  <div class="mmh">
+    <a class="ic" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+    <a class="logo" href="{{ routes.root_url }}">{{ settings.logo_text | default: shop.name | escape }}</a>
+    <button class="ic" type="button" data-menu-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'x' %}</button>
+  </div>
+  <nav class="mmb" aria-label="{{ 'general.main_menu' | t }}">
+    {%- for link in section.settings.menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <details class="mi">
+          <summary><span class="h2">{{ link.title | escape }}</span>{% render 'icon', name: 'down' %}</summary>
+          <div class="mis">
+            {%- if link.type == 'catalog_link' or link.type == 'collections_link' -%}
+              <a class="btn o f" href="{{ link.url }}">{{ 'general.all_catalog' | t }} {% render 'icon', name: 'arr', px: 18 %}</a>
+            {%- endif -%}
+            {%- for child in link.links -%}
+              {%- if child.links.size > 0 -%}
+                <p class="h3"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+                <ul>
+                  {%- for item in child.links %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
+                </ul>
+              {%- else -%}
+                <a class="mil" href="{{ child.url }}">{{ child.title | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </details>
+      {%- else -%}
+        <a class="mi mia" href="{{ link.url }}"><span class="h2">{{ link.title | escape }}</span>{% render 'icon', name: 'right' %}</a>
+      {%- endif -%}
+    {%- endfor -%}
+    <ul class="mx">
+      {%- if settings.favorites and settings.favorites_page != blank -%}
+        <li><a href="{{ settings.favorites_page.url }}">{% render 'icon', name: 'heart' %} {{ 'general.favorites' | t }}</a></li>
+      {%- endif -%}
+      {%- for link in section.settings.mobile_menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor -%}
+    </ul>
+  </nav>
+</dialog>
+
+{% schema %}
+{
+  "name": "Шапка",
+  "class": "hdr-sec",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Головне меню", "default": "main-menu", "info": "Пункти з підпунктами відкривають випадне меню." },
+    { "type": "link_list", "id": "mobile_menu", "label": "Додаткові посилання в мобільному меню" }
+  ],
+  "blocks": [
+    { "type": "promo", "name": "Картинка в меню", "settings": [
+      { "type": "text", "id": "menu_item", "label": "У якому пункті показувати", "info": "Назва пункту точно як у меню, наприклад: Каталог" },
+      { "type": "image_picker", "id": "image", "label": "Фото" },
+      { "type": "text", "id": "title", "label": "Підпис", "default": "Новинки" },
+      { "type": "url", "id": "link", "label": "Посилання" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

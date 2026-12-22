@@ -1,0 +1,13 @@
+{%- comment -%} Ціна товару. Параметри: product {%- endcomment -%}
+{%- liquid
+  assign price = product.price | money_without_trailing_zeros
+  if product.price_varies
+    assign price = 'product.from' | t: price: price
+  endif
+-%}
+{%- if product.compare_at_price > product.price -%}
+  <span class="vh">{{ 'product.old_price' | t }}</span><s class="old">{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+  <span class="vh">{{ 'product.new_price' | t }}</span><b>{{ price }}</b>
+{%- else -%}
+  <b>{{ price }}</b>
+{%- endif -%}

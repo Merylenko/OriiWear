@@ -1,0 +1,9 @@
+{
+  "type": "footer", "name": "Футер",
+  "sections": { "footer": { "type": "footer", "blocks": {
+    "shop": { "type": "menu", "settings": { "title": "Магазин", "menu": "main-menu" } },
+    "help": { "type": "menu", "settings": { "title": "Покупцям", "menu": "footer" } },
+    "contacts": { "type": "contacts", "settings": {} }
+  }, "block_order": ["shop", "help", "contacts"], "settings": {} } },
+  "order": ["footer"]
+}

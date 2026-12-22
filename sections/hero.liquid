@@ -1,0 +1,29 @@
+<section class="hero" aria-label="{{ section.settings.title | escape }}">
+  {%- if section.settings.image -%}
+    {{ section.settings.image | image_url: width: 3000 | image_tag: loading: 'eager', fetchpriority: 'high', class: 'hbg', widths: '600, 900, 1200, 1600, 2200, 3000', sizes: '100vw' }}
+  {%- else -%}
+    <img class="hbg" src="{{ 'hero-default.jpg' | asset_url }}" alt="" width="1440" height="600" fetchpriority="high">
+  {%- endif -%}
+  <div class="hin">
+    {%- if section.settings.title != blank %}<h1 class="h0">{{ section.settings.title | escape }}</h1>{% endif -%}
+    {%- if section.settings.text != blank %}<p class="h2">{{ section.settings.text | escape }}</p>{% endif -%}
+    {%- if section.settings.button != blank -%}
+      <a class="btn l" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.button | escape }} {% render 'icon', name: 'arr', px: 18 %}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Перший екран",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Фото", "info": "Щонайменше 2400 px завширшки. Рваний край знизу додається сам." },
+    { "type": "text", "id": "title", "label": "Заголовок", "default": "ORIЇ WEAR" },
+    { "type": "text", "id": "text", "label": "Підзаголовок", "default": "Вишиванки з серця Карпат" },
+    { "type": "text", "id": "button", "label": "Текст кнопки", "default": "Перейти до колекції" },
+    { "type": "url", "id": "link", "label": "Посилання кнопки", "info": "Якщо порожньо, веде на весь каталог." }
+  ],
+  "presets": [ { "name": "Перший екран" } ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

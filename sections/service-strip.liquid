@@ -1,0 +1,33 @@
+<section class="w secs">
+  <ul class="svc">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <span class="dot {{ block.settings.color }}">{% render 'icon', name: block.settings.icon %}</span>
+        <div>
+          <h3 class="h3">
+            {%- if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>{% else %}{{ block.settings.title | escape }}{% endif -%}
+          </h3>
+          {%- if block.settings.text != blank %}<p class="s mut">{{ block.settings.text | escape }}</p>{% endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Сервіс-стрічка",
+  "blocks": [
+    { "type": "item", "name": "Пункт", "settings": [
+      { "type": "select", "id": "icon", "label": "Іконка", "default": "box", "options": [ { "value": "box", "label": "Посилка" }, { "value": "globe", "label": "Земна куля" }, { "value": "swap", "label": "Обмін" }, { "value": "shield", "label": "Захист" }, { "value": "ruler", "label": "Розміри" }, { "value": "spool", "label": "Нитки" } ] },
+      { "type": "select", "id": "color", "label": "Колір кола", "default": "red", "options": [ { "value": "red", "label": "Червоно-коричневий" }, { "value": "gr", "label": "Зелений" }, { "value": "cr", "label": "Світлий із рамкою" }, { "value": "bk", "label": "Чорний" } ] },
+      { "type": "text", "id": "title", "label": "Заголовок", "default": "Доставка по Україні" },
+      { "type": "text", "id": "text", "label": "Підпис" },
+      { "type": "url", "id": "link", "label": "Посилання" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Сервіс-стрічка", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] } ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+<footer class="ftr">
+  <div class="w">
+    <div class="fg">
+      <div>
+        <a class="logo" href="{{ routes.root_url }}">{{ settings.logo_text | default: shop.name | escape }}</a>
+        {%- if settings.tagline != blank %}<p class="s ftag">{{ settings.tagline | escape }}</p>{% endif -%}
+        {%- if settings.instagram != blank or settings.tiktok != blank or settings.telegram != blank -%}
+          <div class="soc">
+            {%- if settings.instagram != blank %}<a href="{{ settings.instagram }}" aria-label="Instagram">IG</a>{% endif -%}
+            {%- if settings.tiktok != blank %}<a href="{{ settings.tiktok }}" aria-label="TikTok">TT</a>{% endif -%}
+            {%- if settings.telegram != blank %}<a href="{{ settings.telegram }}" aria-label="Telegram">TG</a>{% endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'menu' -%}
+            <div {{ block.shopify_attributes }}>
+              <h2 class="fh">{{ block.settings.title | escape }}</h2>
+              <ul>
+                {%- for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor -%}
+              </ul>
+            </div>
+          {%- when 'contacts' -%}
+            {%- if settings.phone != blank or settings.email != blank or settings.hours != blank or settings.contacts_page != blank -%}
+              <div {{ block.shopify_attributes }}>
+                <h2 class="fh">{{ 'footer.contacts' | t }}</h2>
+                <ul>
+                  {%- if settings.phone != blank %}<li><a href="tel:{{ settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">{{ settings.phone | escape }}</a></li>{% endif -%}
+                  {%- if settings.email != blank %}<li><a href="mailto:{{ settings.email }}">{{ settings.email | escape }}</a></li>{% endif -%}
+                  {%- if settings.hours != blank %}<li><span>{{ settings.hours | escape }}</span></li>{% endif -%}
+                  {%- if settings.contacts_page != blank %}<li><a href="{{ settings.contacts_page.url }}">{{ 'footer.all_contacts' | t }}</a></li>{% endif -%}
+                </ul>
+              </div>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    <div class="fb">
+      <span>© {{ 'now' | date: '%Y' }} {{ settings.logo_text | default: shop.name | escape }}</span>
+      <div class="row wrap g8">
+        {%- for policy in shop.policies %}<a class="p" href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor -%}
+      </div>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="pay" aria-label="{{ 'footer.payments' | t }}">
+          {%- for type in shop.enabled_payment_types %}<li>{{ type | payment_type_svg_tag }}</li>{% endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Футер",
+  "settings": [ { "type": "paragraph", "content": "Телефон, email і соцмережі задаються в налаштуваннях теми. Оферта й політики беруться з розділу «Політики» магазину." } ],
+  "blocks": [
+    { "type": "menu", "name": "Колонка посилань", "settings": [
+      { "type": "text", "id": "title", "label": "Заголовок", "default": "Магазин" },
+      { "type": "link_list", "id": "menu", "label": "Меню" }
+    ] },
+    { "type": "contacts", "name": "Контакти", "limit": 1 }
+  ],
+  "max_blocks": 3,
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

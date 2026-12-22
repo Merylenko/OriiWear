@@ -1,0 +1,25 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t }} · {{ shop.name | escape }}</title>
+    {% render 'fonts' %}
+    {{ 'orii.css' | asset_url | stylesheet_tag }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="r">
+    <main class="w">
+      <div class="ph1 col g24 nar">
+        <h1 class="h1">{{ 'gift_card.title' | t }}</h1>
+        <p class="h2">{{ gift_card.balance | money_without_trailing_zeros }}</p>
+        {%- if gift_card.expired %}<p class="red">{{ 'gift_card.expired' | t }}</p>{% endif -%}
+        <p class="card">{{ 'gift_card.code' | t }}: <b>{{ gift_card.code | format_code }}</b></p>
+        <div><a class="btn" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a></div>
+      </div>
+    </main>
+  </body>
+</html>

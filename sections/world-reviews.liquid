@@ -1,0 +1,419 @@
+{%- assign countries = section.blocks | where: 'type', 'country' -%}
+{%- assign reviews = section.blocks | where: 'type', 'review' -%}
+{%- if countries.size > 0 -%}
+<section class="w sec" data-world data-src="{{ 'world.js' | asset_url }}" data-map="{{ 'world-data.js' | asset_url }}">
+  <div class="g2 wr">
+    <div class="wmap" data-world-map role="group" aria-label="{{ 'sections.world.map' | t }}">
+      {%- for block in countries -%}
+        {%- capture name %}{% render 'country-name', block: block %}{% endcapture -%}
+        <button class="mk" type="button" data-country="{{ block.settings.country }}" aria-pressed="false" aria-label="{{ name | strip }}: {{ 'sections.world.parcels' | t: count: block.settings.parcels }}">{{ block.settings.parcels }}</button>
+      {%- endfor -%}
+      <div class="wzoom" role="group" aria-label="{{ 'sections.world.zoom' | t }}">
+        <button class="ic br" type="button" data-zoom="1.5" aria-label="{{ 'sections.world.zoom_in' | t }}">{% render 'icon', name: 'plus' %}</button>
+        <button class="ic br" type="button" data-zoom="0.67" aria-label="{{ 'sections.world.zoom_out' | t }}">{% render 'icon', name: 'minus' %}</button>
+      </div>
+    </div>
+    <div class="col g24">
+      <div class="col g12">
+        <h2 class="h2">{{ section.settings.title | escape }}</h2>
+        {%- if section.settings.text != blank %}<p class="mut">{{ section.settings.text | escape }}</p>{% endif -%}
+      </div>
+      <div class="chips scr" role="group" aria-label="{{ 'sections.world.countries' | t }}" data-world-list hidden>
+        {%- for block in countries %}<button class="chip" type="button" data-country="{{ block.settings.country }}" aria-pressed="false">{% render 'country-name', block: block %}</button>{% endfor -%}
+      </div>
+      <div class="card" aria-live="polite">
+        {%- for block in countries -%}
+          {%- assign code = block.settings.country -%}
+          {%- assign shown = 0 -%}
+          <div class="col" data-panel="{{ code }}"{% unless forloop.first %} hidden{% endunless %} {{ block.shopify_attributes }}>
+            <div class="row wrap g12">
+              <h3 class="bdg">{% render 'country-name', block: block %}</h3>
+              <span class="s mut">{{ 'sections.world.parcels' | t: count: block.settings.parcels }}{% if block.settings.cities != blank %} · {{ block.settings.cities | escape }}{% endif %}</span>
+            </div>
+            {%- for review in reviews -%}
+              {%- if review.settings.country == code and review.settings.text != blank -%}
+                {%- assign shown = shown | plus: 1 -%}
+                {%- assign item = review.settings.product -%}
+                <figure class="col rv" data-review{% if shown > 1 %} hidden{% endif %} {{ review.shopify_attributes }}>
+                  {%- if review.settings.photo -%}
+                    {%- assign photo_alt = 'sections.world.photo' | t: name: review.settings.author -%}
+                    {{ review.settings.photo | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '120px', class: 'rvp', alt: photo_alt }}
+                  {%- endif -%}
+                  <blockquote class="h3">«{{ review.settings.text | escape }}»</blockquote>
+                  <figcaption class="s">
+                    {{- review.settings.author | escape -}}
+                    {%- if item != blank %} · <a class="ia" href="{{ item.url }}">{{ item.title | escape }}</a>{% endif -%}
+                  </figcaption>
+                </figure>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if shown == 0 %}<p class="mut">{{ 'sections.world.no_reviews' | t }}</p>{% endif -%}
+            {%- if shown > 1 -%}
+              <div class="row g8" data-review-nav hidden>
+                <button class="ic br" type="button" data-step="-1" aria-label="{{ 'sections.world.prev' | t }}">{% render 'icon', name: 'left' %}</button>
+                <span class="s"><span data-now>1</span> / {{ shown }}</span>
+                <button class="ic br" type="button" data-step="1" aria-label="{{ 'sections.world.next' | t }}">{% render 'icon', name: 'right' %}</button>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Глобус і відгуки",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок",
+      "default": "Вишиванки ORIЇ вже їдуть світом"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Текст",
+      "default": "Натисніть на коло або виберіть країну, щоб прочитати відгук."
+    },
+    {
+      "type": "paragraph",
+      "content": "Кожна країна додається окремим блоком, відгуки прив’язуються до неї за назвою. Вишиті орнаменти мають Україна, США, Велика Британія, Болгарія та Японія, решта країн показується колом із числом."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "country",
+      "name": "Країна",
+      "settings": [
+        {
+          "type": "select",
+          "id": "country",
+          "label": "Країна",
+          "options": [
+            {
+              "value": "ua",
+              "label": "Україна"
+            },
+            {
+              "value": "us",
+              "label": "США"
+            },
+            {
+              "value": "gb",
+              "label": "Велика Британія"
+            },
+            {
+              "value": "bg",
+              "label": "Болгарія"
+            },
+            {
+              "value": "jp",
+              "label": "Японія"
+            },
+            {
+              "value": "ca",
+              "label": "Канада"
+            },
+            {
+              "value": "pl",
+              "label": "Польща"
+            },
+            {
+              "value": "de",
+              "label": "Німеччина"
+            },
+            {
+              "value": "cz",
+              "label": "Чехія"
+            },
+            {
+              "value": "sk",
+              "label": "Словаччина"
+            },
+            {
+              "value": "at",
+              "label": "Австрія"
+            },
+            {
+              "value": "ch",
+              "label": "Швейцарія"
+            },
+            {
+              "value": "it",
+              "label": "Італія"
+            },
+            {
+              "value": "es",
+              "label": "Іспанія"
+            },
+            {
+              "value": "pt",
+              "label": "Португалія"
+            },
+            {
+              "value": "fr",
+              "label": "Франція"
+            },
+            {
+              "value": "nl",
+              "label": "Нідерланди"
+            },
+            {
+              "value": "be",
+              "label": "Бельгія"
+            },
+            {
+              "value": "ie",
+              "label": "Ірландія"
+            },
+            {
+              "value": "no",
+              "label": "Норвегія"
+            },
+            {
+              "value": "se",
+              "label": "Швеція"
+            },
+            {
+              "value": "fi",
+              "label": "Фінляндія"
+            },
+            {
+              "value": "dk",
+              "label": "Данія"
+            },
+            {
+              "value": "ee",
+              "label": "Естонія"
+            },
+            {
+              "value": "lv",
+              "label": "Латвія"
+            },
+            {
+              "value": "lt",
+              "label": "Литва"
+            },
+            {
+              "value": "hu",
+              "label": "Угорщина"
+            },
+            {
+              "value": "ro",
+              "label": "Румунія"
+            },
+            {
+              "value": "md",
+              "label": "Молдова"
+            },
+            {
+              "value": "il",
+              "label": "Ізраїль"
+            },
+            {
+              "value": "au",
+              "label": "Австралія"
+            }
+          ],
+          "default": "ua"
+        },
+        {
+          "type": "number",
+          "id": "parcels",
+          "label": "Скільки посилок",
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "cities",
+          "label": "Міста",
+          "info": "Через кому"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Відгук",
+      "settings": [
+        {
+          "type": "select",
+          "id": "country",
+          "label": "Країна",
+          "options": [
+            {
+              "value": "ua",
+              "label": "Україна"
+            },
+            {
+              "value": "us",
+              "label": "США"
+            },
+            {
+              "value": "gb",
+              "label": "Велика Британія"
+            },
+            {
+              "value": "bg",
+              "label": "Болгарія"
+            },
+            {
+              "value": "jp",
+              "label": "Японія"
+            },
+            {
+              "value": "ca",
+              "label": "Канада"
+            },
+            {
+              "value": "pl",
+              "label": "Польща"
+            },
+            {
+              "value": "de",
+              "label": "Німеччина"
+            },
+            {
+              "value": "cz",
+              "label": "Чехія"
+            },
+            {
+              "value": "sk",
+              "label": "Словаччина"
+            },
+            {
+              "value": "at",
+              "label": "Австрія"
+            },
+            {
+              "value": "ch",
+              "label": "Швейцарія"
+            },
+            {
+              "value": "it",
+              "label": "Італія"
+            },
+            {
+              "value": "es",
+              "label": "Іспанія"
+            },
+            {
+              "value": "pt",
+              "label": "Португалія"
+            },
+            {
+              "value": "fr",
+              "label": "Франція"
+            },
+            {
+              "value": "nl",
+              "label": "Нідерланди"
+            },
+            {
+              "value": "be",
+              "label": "Бельгія"
+            },
+            {
+              "value": "ie",
+              "label": "Ірландія"
+            },
+            {
+              "value": "no",
+              "label": "Норвегія"
+            },
+            {
+              "value": "se",
+              "label": "Швеція"
+            },
+            {
+              "value": "fi",
+              "label": "Фінляндія"
+            },
+            {
+              "value": "dk",
+              "label": "Данія"
+            },
+            {
+              "value": "ee",
+              "label": "Естонія"
+            },
+            {
+              "value": "lv",
+              "label": "Латвія"
+            },
+            {
+              "value": "lt",
+              "label": "Литва"
+            },
+            {
+              "value": "hu",
+              "label": "Угорщина"
+            },
+            {
+              "value": "ro",
+              "label": "Румунія"
+            },
+            {
+              "value": "md",
+              "label": "Молдова"
+            },
+            {
+              "value": "il",
+              "label": "Ізраїль"
+            },
+            {
+              "value": "au",
+              "label": "Австралія"
+            }
+          ],
+          "default": "ua"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Текст відгуку"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Ім’я й місто",
+          "placeholder": "Ірина, Київ"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Товар"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Фото покупця"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 50,
+  "presets": [
+    {
+      "name": "Глобус і відгуки",
+      "blocks": [
+        {
+          "type": "country"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}
