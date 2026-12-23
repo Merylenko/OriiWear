@@ -375,6 +375,11 @@ export function start(root, { ST, LN, CD }) {
     const [a, b] = [...pointers.values()];
     return Math.hypot(a[0] - b[0], a[1] - b[1]);
   };
+  // без цього браузер під час обертання виділяє заголовок і картку
+  canvas.addEventListener('mousedown', (event) => {
+    event.preventDefault();
+    getSelection()?.removeAllRanges();
+  });
   canvas.addEventListener('pointerdown', (event) => {
     pointers.set(event.pointerId, [event.clientX, event.clientY]);
     canvas.setPointerCapture(event.pointerId);
