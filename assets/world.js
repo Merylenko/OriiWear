@@ -2,7 +2,7 @@
    Розмітка й відгуки рендеряться в Liquid, тут лише карта і перемикання. */
 const D = Math.PI / 180;
 const STEP = 0.62; // крок сітки суходолу в world-data.js, градуси
-const ZOOM_MIN = 0.6;
+const ZOOM_MIN = 0.4;
 const ZOOM_MAX = 7;
 const PLACES = {
   ua: { lat: 49.2, lon: 31.5, z: 1.45 },
@@ -137,6 +137,7 @@ function decodeStitches(rows, place, degrees) {
 
 export function start(root, { ST, LN, CD }) {
   const box = root.querySelector('[data-world-map]');
+  const wide = root.hasAttribute('data-wide');
   const markers = [...box.querySelectorAll('[data-country]')].filter((el) => PLACES[el.dataset.country]);
   if (!markers.length) return;
   const countries = markers.map((el) => ({ id: el.dataset.country, el, ...PLACES[el.dataset.country] }));
@@ -147,6 +148,7 @@ export function start(root, { ST, LN, CD }) {
     .filter(({ id }) => countries.some((country) => country.id === id))
     .map(({ id, index, degrees }) => ({ id, rings: decodeRings(LN.c[index]), cells: decodeStitches(CD[id].rows, PLACES[id], degrees) }));
 
+  root.querySelector('[data-world-list]').hidden = false;
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   const g = canvas.getContext('2d');
@@ -159,6 +161,7 @@ export function start(root, { ST, LN, CD }) {
   let H = 0;
   let dpr = DPR;
   let R0 = 300;
+  let CY = 0; // центр кулі: посередині між заголовком і карткою, коли вони лежать поверх карти
   let selected = countries[0];
   let dirty = true;
   let running = false;
@@ -241,7 +244,7 @@ export function start(root, { ST, LN, CD }) {
     stroke(rings, o, on ? '#c53c10' : 'rgba(129,40,0,.7)', on ? 1.3 : 0.9);
   }
   function draw() {
-    const o = { sp: Math.sin(view.phi), cp: Math.cos(view.phi), sl: Math.sin(view.lam), cl: Math.cos(view.lam), cx: W / 2, cy: H / 2, R: R0 * view.z };
+    const o = { sp: Math.sin(view.phi), cp: Math.cos(view.phi), sl: Math.sin(view.lam), cl: Math.cos(view.lam), cx: W / 2, cy: CY, R: R0 * view.z };
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
     g.beginPath();
@@ -360,6 +363,7 @@ export function start(root, { ST, LN, CD }) {
     if (country) select(country);
     const zoom = event.target.closest('[data-zoom]');
     if (zoom) animateTo({ z: clamp((tween ? tween.to.z : view.z) * zoom.dataset.zoom, ZOOM_MIN, ZOOM_MAX) });
+    if (event.target.closest('[data-zoom-all]')) animateTo({ z: (0.94 * Math.min(W / 2, H / 2)) / R0 });
     const step = event.target.closest('[data-step]');
     if (step) {
       const panel = step.closest('[data-panel]');
@@ -428,6 +432,14 @@ export function start(root, { ST, LN, CD }) {
     W = box.clientWidth;
     H = box.clientHeight;
     R0 = W * (W < 420 ? 1.1 : 0.85);
+    CY = H / 2;
+    if (wide) {
+      R0 = W < 700 ? W * 0.95 : Math.min(W * 0.42, H * 0.62);
+      const top = box.getBoundingClientRect().top;
+      const from = root.querySelector('[data-world-list]').getBoundingClientRect().bottom - top;
+      const to = root.querySelector('[data-world-card]').getBoundingClientRect().top - top;
+      if (to - from > 80) CY = (from + to) / 2;
+    }
     setDpr(DPR);
     draw();
   }).observe(box);
@@ -437,6 +449,5 @@ export function start(root, { ST, LN, CD }) {
   }, { rootMargin: '100px' }).observe(box);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 
-  root.querySelector('[data-world-list]').hidden = false;
   select(countries[0]);
 }

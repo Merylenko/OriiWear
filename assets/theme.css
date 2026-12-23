@@ -114,6 +114,27 @@ main>.shopify-section:last-child>.pb{margin-bottom:-55px}
 .wr .bdg{padding:0 10px}
 .r button.chip[aria-pressed=true]:not(.on){background:#812800;color:#FAF7F2}
 .wr .chip{flex:none}
+/* Вигляд на всю ширину: заголовок і картка лежать поверх кулі */
+.wwide{position:relative;margin-top:96px;height:clamp(720px,92vh,940px);overflow:hidden}
+.wwide .wr{height:100%}
+.wwide .wmap{position:absolute;inset:0;aspect-ratio:auto;border:0;border-radius:0}
+.wwide .wzoom{right:80px;bottom:auto;top:50%;transform:translateY(-50%)}
+.wover{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:24px 80px 56px}
+.wover>*{pointer-events:auto}
+.wwide .whead{pointer-events:none;align-items:center;text-align:center;max-width:760px;padding:16px 40px 24px;background:radial-gradient(closest-side,rgba(250,247,242,.96) 55%,rgba(250,247,242,0))}
+.wwide .whead .h2{font-size:clamp(36px,4.6vw,64px);line-height:1.05}
+.wwide .whead p{max-width:48ch}
+.wwide .chips{max-width:100%}
+.wwide .chip:not([aria-pressed=true]){background:#FAF7F2}
+.wwide .wcard{margin-top:auto;width:min(640px,100%);background:rgba(250,247,242,.95)}
+@media (max-width:1180px){.wover{padding-inline:32px}.wwide .wzoom{right:32px}}
+@media (max-width:860px){
+ .wwide{margin-top:64px;height:clamp(640px,92svh,760px)}
+ .wover{padding:8px 16px 32px}
+ .wwide .whead{padding:8px 0 16px}
+ .wwide .chips{align-self:stretch;max-width:none;margin-inline:-16px;padding-inline:16px}
+ .wwide .wzoom{right:16px}
+}
 .rvp{width:120px;height:140px;object-fit:cover;border-radius:12px}
 blockquote{margin:0}
 

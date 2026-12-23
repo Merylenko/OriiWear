@@ -1,8 +1,15 @@
 {%- assign countries = section.blocks | where: 'type', 'country' -%}
 {%- assign reviews = section.blocks | where: 'type', 'review' -%}
 {%- if countries.size > 0 -%}
-<section class="w sec" data-world data-src="{{ 'world.js' | asset_url }}" data-map="{{ 'world-data.js' | asset_url }}">
-  <div class="g2 wr">
+{%- liquid
+  assign wide = section.settings.wide
+  assign total = 0
+  for block in countries
+    assign total = total | plus: block.settings.parcels
+  endfor
+-%}
+<section class="{% if wide %}wwide{% else %}w sec{% endif %}" data-world{% if wide %} data-wide{% endif %} data-src="{{ 'world.js' | asset_url }}" data-map="{{ 'world-data.js' | asset_url }}">
+  <div class="{% unless wide %}g2 {% endunless %}wr">
     <div class="wmap" data-world-map role="group" aria-label="{{ 'sections.world.map' | t }}">
       {%- for block in countries -%}
         {%- capture name %}{% render 'country-name', block: block %}{% endcapture -%}
@@ -11,17 +18,18 @@
       <div class="wzoom" role="group" aria-label="{{ 'sections.world.zoom' | t }}">
         <button class="ic br" type="button" data-zoom="1.5" aria-label="{{ 'sections.world.zoom_in' | t }}">{% render 'icon', name: 'plus' %}</button>
         <button class="ic br" type="button" data-zoom="0.67" aria-label="{{ 'sections.world.zoom_out' | t }}">{% render 'icon', name: 'minus' %}</button>
+        {%- if wide %}<button class="ic br" type="button" data-zoom-all aria-label="{{ 'sections.world.zoom_all' | t }}">{% render 'icon', name: 'globe' %}</button>{% endif %}
       </div>
     </div>
-    <div class="col g24">
-      <div class="col g12">
+    <div class="{% if wide %}wover{% else %}col g24{% endif %}">
+      <div class="col g12 whead" data-world-head>
         <h2 class="h2">{{ section.settings.title | escape }}</h2>
-        {%- if section.settings.text != blank %}<p class="mut">{{ section.settings.text | escape }}</p>{% endif -%}
+        {%- if section.settings.text != blank %}<p class="mut">{% if wide and section.settings.show_total %}<b class="red">{{ 'sections.world.parcels' | t: count: total }}</b> {{ 'sections.world.in_countries' | t: count: countries.size }}. {% endif %}{{ section.settings.text | escape }}</p>{% endif -%}
       </div>
       <div class="chips scr" role="group" aria-label="{{ 'sections.world.countries' | t }}" data-world-list hidden>
         {%- for block in countries %}<button class="chip" type="button" data-country="{{ block.settings.country }}" aria-pressed="false">{% render 'country-name', block: block %}</button>{% endfor -%}
       </div>
-      <div class="card" aria-live="polite">
+      <div class="card wcard" aria-live="polite" data-world-card>
         {%- for block in countries -%}
           {%- assign code = block.settings.country -%}
           {%- assign shown = 0 -%}
@@ -67,6 +75,19 @@
 {
   "name": "Глобус і відгуки",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "wide",
+      "label": "На всю ширину екрана",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_total",
+      "label": "Показувати загальну кількість посилок",
+      "info": "Лише для вигляду на всю ширину. Рахується з блоків «Країна».",
+      "default": true
+    },
     {
       "type": "text",
       "id": "title",
