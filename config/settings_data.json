@@ -1,1 +1,8 @@
-{ "current": {} }
+{
+  "current": {
+    "contacts_page": "contact",
+    "privacy_page": "privacy",
+    "favorites_page": "favorites",
+    "sizes_page": "sizes"
+  }
+}

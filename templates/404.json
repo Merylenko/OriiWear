@@ -14,7 +14,8 @@
             "ornament": "tulip",
             "bg": "#812800",
             "fg": "#FAF7F2",
-            "unit": "models"
+            "unit": "models",
+            "collection": "women"
           }
         },
         "men": {
