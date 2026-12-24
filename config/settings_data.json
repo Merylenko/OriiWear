@@ -3,6 +3,7 @@
     "contacts_page": "contact",
     "privacy_page": "privacy",
     "favorites_page": "favorites",
-    "sizes_page": "sizes"
+    "sizes_page": "sizes",
+    "mark_empty": true
   }
 }

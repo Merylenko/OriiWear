@@ -485,3 +485,12 @@ mark{background:none;color:inherit;font-weight:600}
 .mto1{display:grid;place-items:center;border-radius:16px}
 .mto1 img{height:56%;width:auto}
 span.mtf{aspect-ratio:4/3}
+
+/* Позначка «ще не заповнено»: порожні розділи жовті, доки ввімкнено налаштування mark_empty */
+.r .cat.todo{background:#FFDD33!important;color:#141414!important}
+.r .cat.todo .go{background:#FFDD33!important}
+.r .todo:not(.cat):not(.cempty):not(.card):not(.promo){background:#FFDD33;color:#141414;border-radius:6px;box-shadow:0 0 0 4px #FFDD33;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.r li a.todo:not(.card):not(.promo):not(.cat){display:inline-flex;min-height:0;margin-block:8px;padding-inline:4px}
+.r .tabs a.todo{min-height:32px;align-self:center;padding-inline:4px}
+.r .chip.todo:not(.cat):not(.cempty):not(.card):not(.promo){border-color:#141414;border-radius:999px;box-shadow:none}
+.r .card.todo,.r .cempty.todo,.r .promo.todo{background:#FFDD33;border-color:#141414}

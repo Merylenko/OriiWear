@@ -3,7 +3,7 @@
   <ul class="g4">
     {%- for collection in collections -%}
       <li>
-        <a class="promo" href="{{ collection.url }}">
+        <a class="promo{% render 'todo', target: collection %}" href="{{ collection.url }}">
           {%- if collection.featured_image %}{{ collection.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 640', sizes: '(max-width: 860px) 46vw, 302px', alt: '' }}{% endif -%}
           <span class="h3">{{ collection.title | escape }}</span>
         </a>

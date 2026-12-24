@@ -39,7 +39,7 @@
             <p class="h3">{{ link.title | escape }}</p>
             <ul>
               {%- for child in link.links -%}
-                {%- if child.links.size == 0 %}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{% endif -%}
+                {%- if child.links.size == 0 %}<li><a class="{% render 'todo', link: child %}" href="{{ child.url }}">{{ child.title | escape }}</a></li>{% endif -%}
               {%- endfor -%}
             </ul>
           </div>
@@ -47,9 +47,9 @@
         {%- for child in link.links -%}
           {%- if child.links.size > 0 -%}
             <div class="mcol">
-              <p class="h3"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+              <p class="h3"><a class="{% render 'todo', link: child %}" href="{{ child.url }}">{{ child.title | escape }}</a></p>
               <ul>
-                {%- for item in child.links %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
+                {%- for item in child.links %}<li><a class="{% render 'todo', link: item %}" href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
               </ul>
             </div>
           {%- endif -%}
@@ -100,12 +100,12 @@
             {%- endif -%}
             {%- for child in link.links -%}
               {%- if child.links.size > 0 -%}
-                <p class="h3"><a href="{{ child.url }}">{{ child.title | escape }}</a></p>
+                <p class="h3"><a class="{% render 'todo', link: child %}" href="{{ child.url }}">{{ child.title | escape }}</a></p>
                 <ul>
-                  {%- for item in child.links %}<li><a href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
+                  {%- for item in child.links %}<li><a class="{% render 'todo', link: item %}" href="{{ item.url }}">{{ item.title | escape }}</a></li>{% endfor -%}
                 </ul>
               {%- else -%}
-                <a class="mil" href="{{ child.url }}">{{ child.title | escape }}</a>
+                <a class="mil{% render 'todo', link: child %}" href="{{ child.url }}">{{ child.title | escape }}</a>
               {%- endif -%}
             {%- endfor -%}
           </div>

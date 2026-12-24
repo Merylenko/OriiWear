@@ -13,7 +13,7 @@
     endif
   endfor
   for link in catalog_link.links
-    if link.type == 'collection_link'
+    if link.type == 'collection_link' or link.url contains '/collections/'
       if link.url == collection.url or link.child_active
         assign tab = link
         break
@@ -56,8 +56,8 @@
     <nav class="tabs scr" aria-label="{{ 'collection.sections' | t }}">
       <a href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>
       {%- for link in catalog_link.links -%}
-        {%- if link.type == 'collection_link' -%}
-          <a href="{{ link.url }}"{% if link.url == tab.url %} class="on"{% endif %}{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- if link.type == 'collection_link' or link.url contains '/collections/' -%}
+          <a class="{% if link.url == tab.url %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {%- endif -%}
       {%- endfor -%}
     </nav>
@@ -65,7 +65,7 @@
 
   <div{% if is_all %} data-rail{% endif %}>
     <div class="row sb endb wrap cth">
-      {% if embedded %}<h2 class="h2">{{ section.settings.embedded_title | default: title | escape }}</h2>{% else %}<h1 class="h1">{{ title | escape }}</h1>{% endif %}
+      {% if embedded %}<h2 class="h2">{{ section.settings.embedded_title | default: title | escape }}</h2>{% else %}<h1 class="h1"><span class="{% render 'todo', target: collection %}">{{ title | escape }}</span></h1>{% endif %}
       <div class="row g24">
         <span class="mut" data-part="count" role="status">{{ 'collection.models' | t: count: collection.products_count }}</span>
         {%- if is_all and section.blocks.size > 0 -%}
@@ -93,7 +93,7 @@
   {%- elsif tab.links.size > 0 and embedded != true -%}
     <nav class="chips scr" aria-label="{{ 'collection.subsections' | t }}">
       <a class="chip{% if tab.url == collection.url %} on{% endif %}" href="{{ tab.url }}"{% if tab.url == collection.url %} aria-current="page"{% endif %}>{{ 'collection.all_short' | t }}</a>
-      {%- for link in tab.links %}<a class="chip{% if link.url == collection.url %} on{% endif %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
+      {%- for link in tab.links %}<a class="chip{% if link.url == collection.url %} on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
     </nav>
   {%- endif -%}
 
@@ -169,7 +169,7 @@
             </div>
           {%- endif -%}
         {%- else -%}
-          <div class="cempty">
+          <div class="cempty{% render 'todo', target: collection %}">
             <span class="emb"><img src="{{ 'orn-field.svg' | asset_url }}" alt="" width="80" height="80"></span>
             <h2 class="h2">{{ 'collection.empty' | t }}</h2>
             {%- unless is_all %}<a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>{% endunless -%}

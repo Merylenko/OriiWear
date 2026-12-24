@@ -1,0 +1,15 @@
+{%- comment -%}
+  Клас « todo» для розділу, у якому ще немає товарів: він стає жовтим. Щойно з'явиться товар, позначка зникає сама.
+  Вмикається в налаштуваннях теми «Підготовка до запуску». Параметри: link (посилання меню) або target (колекція)
+{%- endcomment -%}
+{%- if settings.mark_empty -%}
+  {%- liquid
+    if link and link.url contains '/collections/'
+      assign handle = link.url | split: '/collections/' | last | split: '?' | first
+      if handle != 'all' and handle != blank
+        assign target = collections[handle]
+      endif
+    endif
+  -%}
+  {%- if target and target.all_products_count == 0 %} todo{% endif -%}
+{%- endif -%}

@@ -4,12 +4,12 @@
   {%- assign parent = section.settings.parent -%}
   {% render 'breadcrumbs', title: title, parent: parent, plain: true %}
   {%- if menu.links.size > 0 -%}
-    <nav class="tabs scr" aria-label="{{ 'regions.nav' | t }}">{% for link in menu.links %}<a href="{{ link.url }}"{% if link.url == collection.url %} class="on" aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}</nav>
+    <nav class="tabs scr" aria-label="{{ 'regions.nav' | t }}">{% for link in menu.links %}<a class="{% if link.url == collection.url %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}</nav>
   {%- endif -%}
   <div class="g2 itx rt rgh">
-    {%- assign photo = collection.image | default: section.settings.image -%}
+    {%- assign photo = collection.image | default: section.settings.image | default: collection.products.first.featured_image -%}
     {%- if photo %}{{ photo | image_url: width: 1400 | image_tag: loading: 'eager', class: 'ph', widths: '400, 700, 1000, 1400', sizes: '(max-width: 860px) 100vw, 620px' }}{% else %}<span class="slot">{{ 'general.photo' | t }}</span>{% endif -%}
-    <div class="col g24"><p class="s mut">{{ 'regions.title' | t }}</p><h1 class="h1 big1">{{ title | escape }}</h1>
+    <div class="col g24"><p class="s mut">{{ 'regions.title' | t }}</p><h1 class="h1 big1"><span class="{% render 'todo', target: collection %}">{{ title | escape }}</span></h1>
       {%- assign intro = collection.description | default: section.settings.text -%}
       {%- if intro != blank %}<div class="lead rte">{{ intro }}</div>{% endif -%}
       <div><a class="btn" href="#catalog">{{ 'regions.view' | t }} {% render 'icon', name: 'arr', px: 18 %}</a></div></div>

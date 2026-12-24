@@ -21,7 +21,8 @@
             "ornament": "star",
             "bg": "#53441B",
             "fg": "#FAF7F2",
-            "unit": "models"
+            "unit": "models",
+            "collection": "men"
           }
         },
         "kids": {
@@ -31,7 +32,8 @@
             "ornament": "deer",
             "bg": "#BABD92",
             "fg": "#141414",
-            "unit": "models"
+            "unit": "models",
+            "collection": "kids"
           }
         },
         "jewelry": {
@@ -41,7 +43,8 @@
             "ornament": "field",
             "bg": "#141414",
             "fg": "#FAF7F2",
-            "unit": "items"
+            "unit": "items",
+            "collection": "jewelry"
           }
         },
         "accessories": {
@@ -51,7 +54,8 @@
             "ornament": "zirka",
             "bg": "#303C30",
             "fg": "#FAF7F2",
-            "unit": "items"
+            "unit": "items",
+            "collection": "accessories"
           }
         },
         "new": {
@@ -61,7 +65,8 @@
             "ornament": "kolos",
             "bg": "#F8EBD8",
             "fg": "#141414",
-            "unit": "models"
+            "unit": "models",
+            "collection": "novynky"
           }
         },
         "sale": {
@@ -71,7 +76,8 @@
             "ornament": "sonce",
             "bg": "#BC3508",
             "fg": "#FAF7F2",
-            "unit": "models"
+            "unit": "models",
+            "collection": "sale"
           }
         }
       },
