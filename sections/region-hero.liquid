@@ -1,10 +1,11 @@
 {%- assign title = section.settings.title | default: collection.title -%}
 {%- assign menu = section.settings.menu -%}
+{%- assign here = collection.url | split: '/collections/' | last -%}
 <div class="w">
   {%- assign parent = section.settings.parent -%}
   {% render 'breadcrumbs', title: title, parent: parent, plain: true %}
   {%- if menu.links.size > 0 -%}
-    <nav class="tabs scr" aria-label="{{ 'regions.nav' | t }}">{% for link in menu.links %}<a class="{% if link.url == collection.url %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}</nav>
+    <nav class="tabs scr" aria-label="{{ 'regions.nav' | t }}">{% for link in menu.links %}{%- assign there = link.url | split: '/collections/' | last -%}<a class="{% if there == here %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if there == here %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}</nav>
   {%- endif -%}
   <div class="g2 itx rt rgh">
     {%- assign photo = collection.image | default: section.settings.image | default: collection.products.first.featured_image -%}

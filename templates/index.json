@@ -2,7 +2,11 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "title": "ORIЇ WEAR",
+        "text": "Вишиванки з серця Карпат",
+        "button": "Перейти до колекції"
+      }
     },
     "intro": {
       "type": "brand-intro",
@@ -103,16 +107,24 @@
         "new",
         "sale"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Категорії",
+        "link_label": "Весь каталог"
+      }
     },
     "bestsellers": {
       "type": "featured-products",
-      "settings": {}
+      "settings": {
+        "title": "Бестселери",
+        "link_label": "Дивитись усі"
+      }
     },
     "regions": {
       "type": "photo-banner",
       "settings": {
-        "text": "Гуцульське помаранчеве, полтавське біле, подільське чорне. Оберіть вишивку свого краю."
+        "text": "Гуцульське помаранчеве, полтавське біле, подільське чорне. Оберіть вишивку свого краю.",
+        "title": "Регіональні вишиванки",
+        "button": "Перейти до колекції"
       }
     },
     "service": {
@@ -214,7 +226,10 @@
         "bg",
         "jp"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Вишиванки ORIЇ вже їдуть світом",
+        "text": "Натисніть на коло або виберіть країну, щоб прочитати відгук."
+      }
     }
   },
   "order": [

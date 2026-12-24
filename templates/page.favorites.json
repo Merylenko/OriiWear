@@ -3,13 +3,15 @@
     "main": {
       "type": "main-favorites",
       "settings": {
-        "second_link": "/pages/lookbook"
+        "second_link": "/pages/lookbook",
+        "second_label": "Дивитись лукбуки"
       }
     },
     "more": {
       "type": "featured-products",
       "settings": {
-        "title": "Вам може сподобатися"
+        "title": "Вам може сподобатися",
+        "link_label": "Дивитись усі"
       }
     }
   },

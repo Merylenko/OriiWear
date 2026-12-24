@@ -11,6 +11,7 @@
     {%- endfor -%}
   </nav>
   <div class="acts">
+    {% render 'language', id: 'lang-header', class: 'lng lngh' %}
     <a class="ic" href="{{ routes.search_url }}" role="button" data-mega="mega-search" aria-expanded="false" aria-controls="mega-search" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
     {%- if settings.favorites and settings.favorites_page != blank -%}
       <a class="ic hf" href="{{ settings.favorites_page.url }}" aria-label="{{ 'general.favorites' | t }}">{% render 'icon', name: 'heart' %}<span class="cnt" data-fav-count hidden></span></a>
@@ -114,6 +115,7 @@
         <a class="mi mia" href="{{ link.url }}"><span class="h2">{{ link.title | escape }}</span>{% render 'icon', name: 'right' %}</a>
       {%- endif -%}
     {%- endfor -%}
+    {% render 'language', id: 'lang-menu', class: 'lng lngm' %}
     <ul class="mx">
       {%- if settings.favorites and settings.favorites_page != blank -%}
         <li><a href="{{ settings.favorites_page.url }}">{% render 'icon', name: 'heart' %} {{ 'general.favorites' | t }}</a></li>

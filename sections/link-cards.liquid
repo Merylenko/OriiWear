@@ -1,10 +1,12 @@
 {%- assign links = section.settings.menu.links -%}
+{%- assign here = collection.url | split: '/collections/' | last -%}
 {%- if links.size > 0 -%}
   <section class="w sec">
     <div class="hd"><h2 class="h2">{{ section.settings.title | escape }}</h2></div>
     <ul class="g3 k2">
       {%- for link in links -%}
-        {%- unless link.url == collection.url and collection -%}
+        {%- assign there = link.url | split: '/collections/' | last -%}
+        {%- unless there == here and collection -%}
           <li><a class="card row sb lkc{% render 'todo', link: link %}" href="{{ link.url }}"><span class="h3">{{ link.title | escape }}</span><span class="red d">{% render 'icon', name: 'arr', px: 20 %}</span></a></li>
         {%- endunless -%}
       {%- endfor -%}

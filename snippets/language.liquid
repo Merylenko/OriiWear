@@ -1,0 +1,15 @@
+{%- comment -%} Перемикач мови. Видно, коли в магазині опубліковано більше однієї мови. Параметри: id, class {%- endcomment -%}
+{%- if localization.available_languages.size > 1 -%}
+  {%- form 'localization', id: id, class: class -%}
+    <div class="row lngr" role="group" aria-label="{{ 'general.language' | t }}">
+      {%- for language in localization.available_languages -%}
+        {%- assign code = language.iso_code | split: '-' | first | upcase | replace: 'UK', 'UA' -%}
+        {%- if language.iso_code == localization.language.iso_code -%}
+          <span class="lngb on" aria-current="true" lang="{{ language.iso_code }}">{{ code }}</span>
+        {%- else -%}
+          <button class="lngb" type="submit" name="locale_code" value="{{ language.iso_code }}" lang="{{ language.iso_code }}" aria-label="{{ language.endonym_name | escape }}">{{ code }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endform -%}
+{%- endif -%}

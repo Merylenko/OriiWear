@@ -12,9 +12,18 @@
       break
     endif
   endfor
+  assign here = collection.url | split: '/collections/' | last
   for link in catalog_link.links
     if link.type == 'collection_link' or link.url contains '/collections/'
-      if link.url == collection.url or link.child_active
+      assign there = link.url | split: '/collections/' | last
+      assign inside = link.child_active
+      for child in link.links
+        assign child_path = child.url | split: '/collections/' | last
+        if child_path == here
+          assign inside = true
+        endif
+      endfor
+      if there == here or inside
         assign tab = link
         break
       endif
@@ -57,7 +66,8 @@
       <a href="{{ routes.all_products_collection_url }}">{{ 'general.all_catalog' | t }}</a>
       {%- for link in catalog_link.links -%}
         {%- if link.type == 'collection_link' or link.url contains '/collections/' -%}
-          <a class="{% if link.url == tab.url %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- assign there = link.url | split: '/collections/' | last -%}
+          <a class="{% if link.title == tab.title %}on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if there == here %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {%- endif -%}
       {%- endfor -%}
     </nav>
@@ -91,9 +101,10 @@
       {%- for link in section.settings.all_menu.links %}<a class="chip" href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor -%}
     </nav>
   {%- elsif tab.links.size > 0 and embedded != true -%}
+    {%- assign tab_path = tab.url | split: '/collections/' | last -%}
     <nav class="chips scr" aria-label="{{ 'collection.subsections' | t }}">
-      <a class="chip{% if tab.url == collection.url %} on{% endif %}" href="{{ tab.url }}"{% if tab.url == collection.url %} aria-current="page"{% endif %}>{{ 'collection.all_short' | t }}</a>
-      {%- for link in tab.links %}<a class="chip{% if link.url == collection.url %} on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
+      <a class="chip{% if tab_path == here %} on{% endif %}" href="{{ tab.url }}"{% if tab_path == here %} aria-current="page"{% endif %}>{{ 'collection.all_short' | t }}</a>
+      {%- for link in tab.links %}{%- assign there = link.url | split: '/collections/' | last -%}<a class="chip{% if there == here %} on{% endif %}{% render 'todo', link: link %}" href="{{ link.url }}"{% if there == here %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}
     </nav>
   {%- endif -%}
 

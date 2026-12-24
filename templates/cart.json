@@ -35,7 +35,8 @@
     "more": {
       "type": "featured-products",
       "settings": {
-        "title": "Доповни образ"
+        "title": "Доповни образ",
+        "link_label": "Дивитись усі"
       }
     }
   },

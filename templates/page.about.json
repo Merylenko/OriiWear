@@ -56,7 +56,9 @@
         "b",
         "c"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Що для нас важливо"
+      }
     },
     "materials": {
       "type": "image-text",
@@ -69,7 +71,9 @@
     },
     "regions": {
       "type": "link-cards",
-      "settings": {}
+      "settings": {
+        "title": "Вишивки регіонів"
+      }
     },
     "contacts": {
       "type": "contact-strip",

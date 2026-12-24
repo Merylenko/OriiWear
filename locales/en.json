@@ -1,0 +1,385 @@
+{
+  "general": {
+    "todo": "Not filled in yet",
+    "skip": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "main_menu": "Main menu",
+    "search": "Search",
+    "favorites": "Favorites",
+    "breadcrumbs": "You are here",
+    "home": "Home",
+    "page": "Page {{ current }}",
+    "previous": "Back",
+    "next": "Next",
+    "pagination": "Pages",
+    "all_catalog": "Full catalog",
+    "catalog": "Catalog",
+    "contents": "Contents",
+    "photo": "Photo",
+    "see_all": "See all",
+    "language": "Site language",
+    "quote": "“{{ text }}”"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "empty_text": "Take a look at the bestsellers or open your saved items. Your favorites are still there.",
+    "to_catalog": "Shop the catalog",
+    "continue": "Continue shopping",
+    "checkout": "Checkout",
+    "view": "View cart",
+    "added": "Added to cart",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "less": "Decrease quantity: {{ title }}",
+    "more": "Increase quantity: {{ title }}",
+    "total": "Total",
+    "order": "Your order",
+    "goods": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "discount": "Discount",
+    "delivery": "Delivery",
+    "delivery_later": "At carrier rates",
+    "promo": "You can enter a discount code at checkout.",
+    "saved": "You save {{ amount }}.",
+    "note": "Delivery at carrier rates.",
+    "error": "Couldn’t update the cart. Check your connection and try again."
+  },
+  "product": {
+    "from": "from {{ price }}",
+    "sold_out": "Out of stock",
+    "add": "Add to cart",
+    "photo": "Product photo",
+    "example": "Product name",
+    "price": "Price",
+    "old_price": "Old price",
+    "new_price": "Sale price",
+    "fav_add": "Add to favorites: {{ title }}",
+    "made_to_order": "Made to order",
+    "choose": "Choose a size",
+    "view": "View product",
+    "notify_short": "Notify me",
+    "open_photo": "Open photo {{ n }}",
+    "viewer": "Photo viewer",
+    "photo_prev": "Previous photo",
+    "photo_next": "Next photo",
+    "region": "Embroidery",
+    "sku": "SKU",
+    "in_stock": "In stock",
+    "restock": "Expected: {{ date }}",
+    "order": "Order",
+    "mto_title": "We’ll make it for you in {{ time }}",
+    "mto_title_plain": "Made especially for you",
+    "mto_step_1": "You place an order",
+    "mto_step_2": "We confirm your measurements in a messenger",
+    "mto_step_3": "We send a photo of the finished piece and ship it",
+    "notify": "Notify me when available",
+    "notify_me": "Notify me",
+    "notify_variant": "What are you waiting for",
+    "notify_note": "We’ll send one email when the item is in stock. No newsletters.",
+    "notify_done": "Noted. We’ll write as soon as the item is available.",
+    "notify_subject": "Повідомити про наявність: {{ title }}",
+    "description": "Description",
+    "care": "Composition and care",
+    "specs": {
+      "fabric": "Fabric",
+      "thread": "Threads",
+      "embroidery": "Embroidery",
+      "technique": "Technique",
+      "material": "Material",
+      "width": "Width",
+      "clasp": "Clasp",
+      "weight": "Weight"
+    }
+  },
+  "collection": {
+    "empty": "No products here yet",
+    "sort": "Sort by",
+    "filters": "Filters",
+    "reset": "Reset",
+    "price_from": "From",
+    "price_to": "To",
+    "models": {
+      "one": "{{ count }} style",
+      "other": "{{ count }} styles"
+    },
+    "items": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "sections": "Catalog sections",
+    "subsections": "Subsections",
+    "quick": "Quick picks",
+    "all_products": "All products",
+    "all_short": "All",
+    "reset_all": "Reset all",
+    "reset_filters": "Reset filters",
+    "active": "Selected filters",
+    "remove": "Remove “{{ name }}”",
+    "apply": "Apply",
+    "show": {
+      "one": "Show {{ count }} style",
+      "other": "Show {{ count }} styles"
+    },
+    "shown": "Showing {{ shown }} of {{ total }}",
+    "more": "Show more",
+    "no_match": "Nothing matches these filters",
+    "no_match_text": "Remove one of the filters and styles will appear.",
+    "similar": "Similar styles",
+    "price": "Price, {{ currency }}",
+    "price_min": "Lowest price",
+    "price_max": "Highest price",
+    "price_chip": "Price: {{ from }}–{{ to }}"
+  },
+  "sections": {
+    "rail_prev": "Previous sections",
+    "rail_next": "Next sections",
+    "category": "Section name",
+    "world": {
+      "map": "Map with the number of parcels by country. You can rotate and zoom it.",
+      "countries": "Countries",
+      "zoom": "Zoom",
+      "zoom_in": "Zoom in",
+      "zoom_out": "Zoom out",
+      "prev": "Previous review",
+      "next": "Next review",
+      "to_product": "View product",
+      "zoom_all": "Show the whole globe",
+      "in_countries": {
+        "one": "in {{ count }} country",
+        "other": "in {{ count }} countries"
+      },
+      "no_reviews": "No reviews from this country yet.",
+      "photo": "Customer photo: {{ name }}",
+      "parcels": {
+        "one": "{{ count }} parcel",
+        "other": "{{ count }} parcels"
+      }
+    }
+  },
+  "favorites": {
+    "title": "Favorites",
+    "empty": "Your favorites will live here",
+    "loading": "Loading favorites",
+    "empty_text": "Tap the heart on a product card and it will be saved on this device.",
+    "mine": "My favorites"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "What are you looking for?",
+    "clear": "Clear",
+    "hints": "Suggestions",
+    "sections": "Sections",
+    "products": "Products",
+    "pages": "Articles and pages",
+    "where": "Where to search",
+    "popular": "Popular searches",
+    "all_results": "All results",
+    "ask": "Ask on Telegram",
+    "nothing_title": "Nothing found",
+    "nothing": "No matches for “{{ terms }}”. Try a shorter word or check for typos.",
+    "nothing_short": "No matches for “{{ terms }}”.",
+    "results": {
+      "one": "“{{ terms }}”: {{ count }} result",
+      "other": "“{{ terms }}”: {{ count }} results"
+    }
+  },
+  "not_found": {
+    "title": "This path leads nowhere",
+    "text": "Error 404. The page was moved or never existed. Go back to the home page or try searching.",
+    "home": "Go to the home page"
+  },
+  "footer": {
+    "contacts": "Contacts",
+    "all_contacts": "All contacts",
+    "payments": "Payment methods"
+  },
+  "password": {
+    "title": "Opening soon",
+    "label": "Password",
+    "enter": "Enter",
+    "error": "Wrong password. Please try again."
+  },
+  "gift_card": {
+    "title": "Gift card",
+    "code": "Gift card code",
+    "shop": "Go to the store",
+    "expired": "This gift card has expired",
+    "amount": "Amount",
+    "whom": "Who should we send it to",
+    "self": "To my email",
+    "recipient": "Straight to the recipient",
+    "name": "Recipient’s name",
+    "email": "Recipient’s email",
+    "message": "Message",
+    "message_hint": "Up to 200 characters",
+    "send_on": "When to send it",
+    "send_hint": "If left empty, right after payment."
+  },
+  "reviews": {
+    "title": "Reviews",
+    "rating": "Rated {{ rating }} out of 5",
+    "summary": "{{ rating }} out of 5",
+    "count": {
+      "one": "{{ count }} review",
+      "other": "{{ count }} reviews"
+    },
+    "write": "Write a review",
+    "none": "No reviews yet. Yours could be the first.",
+    "all": "All reviews",
+    "yours": "Your review",
+    "subject": "Відгук: {{ title }}",
+    "score": "Rating",
+    "fit": "How did it fit?",
+    "fits": {
+      "small": "Too small",
+      "right": "Just right",
+      "big": "Too big"
+    },
+    "text": "Review",
+    "placeholder": "How the fabric feels, whether the color matched the photo",
+    "height": "Height, cm",
+    "email_note": "Never published. We need it in case we want to check something with you.",
+    "send": "Send review",
+    "policy": "We publish after a check. We remove only insults and ads; criticism stays.",
+    "thanks": "Thank you! We’ll publish your review after a check."
+  },
+  "sizes": {
+    "title": "Size chart",
+    "units": "Body measurements in centimeters. The chart is a guide: different makers sew the pieces, so check the product description too.",
+    "how": "How to measure",
+    "figure": "Where to measure: bust, waist, hips, sleeve",
+    "charts": {
+      "women": "Women",
+      "men": "Men",
+      "kids": "Kids"
+    },
+    "marks": {
+      "chest": "Bust",
+      "waist": "Waist",
+      "hips": "Hips",
+      "sleeve": "Sleeve"
+    },
+    "hints": {
+      "chest": "Around the fullest part, tape level",
+      "waist": "Around the narrowest part",
+      "hips": "Around the widest part",
+      "sleeve": "From the shoulder seam to the wrist"
+    }
+  },
+  "care": {
+    "wash": "Delicate wash up to 30 °C",
+    "bleach": "No bleach or chlorine",
+    "iron": "Iron from the reverse",
+    "hanger": "Dry on a hanger in the shade"
+  },
+  "forms": {
+    "name": "Name",
+    "email": "Email",
+    "error": "Please check these fields"
+  },
+  "contact": {
+    "messengers": "Messengers",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "instagram": "Message us on Instagram",
+    "call": "Call",
+    "write": "Send an email",
+    "route": "Directions",
+    "form_title": "Write to us",
+    "maybe": "Your answer may already be here",
+    "topic": "Topic",
+    "topics": {
+      "size": "Choosing a size",
+      "order": "A question about an order",
+      "partner": "Partnership",
+      "return": "Return or exchange"
+    },
+    "order": "Order number, if you have one",
+    "message": "Message",
+    "send": "Send",
+    "sent": "Thank you! We’ve received your message and will reply soon.",
+    "agree": "By sending this form you agree to the",
+    "agree_link": "privacy policy",
+    "requisites": "Seller details"
+  },
+  "looks": {
+    "photo": "Look photo",
+    "detail": "Detail photo",
+    "items": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "buy": "Shop the look",
+    "all": "All lookbooks",
+    "one_size": "One size",
+    "total": "Complete look",
+    "add": "Add the look to cart",
+    "note": "You can remove any piece in the cart.",
+    "setup": "Choose looks in the section settings. Each look is a collection with the look template."
+  },
+  "regions": {
+    "nav": "Regions",
+    "title": "Embroidery by region",
+    "view": "See the vyshyvankas"
+  },
+  "cookies": {
+    "label": "Cookies",
+    "title": "We use cookies",
+    "text": "Necessary ones remember your cart. Analytics and advertising cookies are turned on only if you agree.",
+    "more": "Learn more",
+    "settings": "Settings",
+    "settings_title": "Cookie settings",
+    "required_only": "Necessary only",
+    "accept": "Accept all",
+    "required": "Necessary",
+    "required_text": "Cart and checkout. The site doesn’t work without them.",
+    "always": "Always on",
+    "analytics": "Analytics",
+    "analytics_text": "Show which pages people open and where they run into trouble.",
+    "marketing": "Advertising",
+    "marketing_text": "Help show ORIЇ on Instagram to people who may be interested.",
+    "save": "Save choice"
+  },
+  "countries": {
+    "ua": "Ukraine",
+    "us": "USA",
+    "gb": "United Kingdom",
+    "bg": "Bulgaria",
+    "jp": "Japan",
+    "ca": "Canada",
+    "pl": "Poland",
+    "de": "Germany",
+    "cz": "Czechia",
+    "sk": "Slovakia",
+    "at": "Austria",
+    "ch": "Switzerland",
+    "it": "Italy",
+    "es": "Spain",
+    "pt": "Portugal",
+    "fr": "France",
+    "nl": "Netherlands",
+    "be": "Belgium",
+    "ie": "Ireland",
+    "no": "Norway",
+    "se": "Sweden",
+    "fi": "Finland",
+    "dk": "Denmark",
+    "ee": "Estonia",
+    "lv": "Latvia",
+    "lt": "Lithuania",
+    "hu": "Hungary",
+    "ro": "Romania",
+    "md": "Moldova",
+    "il": "Israel",
+    "au": "Australia"
+  }
+}

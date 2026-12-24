@@ -44,13 +44,17 @@
         "m2",
         "m3"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Орнаменти й кольори"
+      }
     },
     "catalog": {
       "type": "main-collection",
       "settings": {
         "embedded": true,
-        "embedded_title": "Вишиванки Бойківщини"
+        "embedded_title": "Вишиванки Бойківщини",
+        "banner_title": "Нова колекція",
+        "banner_button": "Перейти до колекції"
       }
     },
     "story": {

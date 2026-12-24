@@ -16,10 +16,22 @@
   </head>
   <body class="r">
     <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+    {%- comment -%} Посилання, введені вручну в меню й текстах, ведуть на сторінки поточної мови {%- endcomment -%}
+    {%- capture body -%}
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">{{ content_for_layout }}</main>
     {% sections 'footer-group' %}
     {% section 'cart-drawer' %}
     {% section 'cookie-banner' %}
+    {%- endcapture -%}
+    {%- if routes.root_url != '/' -%}
+      {%- assign parts = 'collections,pages,products,blogs,search,cart' | split: ',' -%}
+      {%- for part in parts -%}
+        {%- assign from = 'href="/' | append: part -%}
+        {%- assign to = 'href="' | append: routes.root_url | append: '/' | append: part -%}
+        {%- assign body = body | replace: from, to -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {{ body }}
   </body>
 </html>

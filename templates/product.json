@@ -25,7 +25,9 @@
         "delivery",
         "returns"
       ],
-      "settings": {}
+      "settings": {
+        "care": "<p>Прати делікатно, до 30 °C, навиворіт. Прасувати з вивороту через вологу тканину. Не відбілювати й не сушити в машині.</p>"
+      }
     },
     "complete": {
       "type": "product-recommendations",
@@ -39,12 +41,15 @@
       "settings": {
         "inset": true,
         "title": "Зимові лукбуки",
-        "link": "/pages/lookbook"
+        "link": "/pages/lookbook",
+        "button": "Перейти до колекції"
       }
     },
     "related": {
       "type": "product-recommendations",
-      "settings": {}
+      "settings": {
+        "title": "Вам може сподобатися"
+      }
     }
   },
   "order": [

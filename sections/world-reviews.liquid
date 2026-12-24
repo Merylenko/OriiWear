@@ -47,7 +47,7 @@
                     {%- assign photo_alt = 'sections.world.photo' | t: name: review.settings.author -%}
                     {{ review.settings.photo | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 400', sizes: '120px', class: 'rvp', alt: photo_alt }}
                   {%- endif -%}
-                  <blockquote class="h3">«{{ review.settings.text | escape }}»</blockquote>
+                  <blockquote class="h3">{{ 'general.quote' | t: text: review.settings.text }}</blockquote>
                   <figcaption class="s">
                     {{- review.settings.author | escape -}}
                     {%- if item != blank %} · <a class="ia" href="{{ item.url }}">{{ item.title | escape }}</a>{% endif -%}

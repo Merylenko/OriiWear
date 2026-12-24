@@ -7,9 +7,11 @@
   assign chart = custom.size_chart.value | default: '' | downcase
   if chart == blank
     assign type_name = product.type | downcase
-    if type_name contains 'жін' or type_name contains 'сукн' or type_name contains 'спідниц'
+    if type_name contains 'жін' or type_name contains 'сукн' or type_name contains 'спідниц' or type_name contains 'women' or type_name contains 'dress' or type_name contains 'skirt'
       assign chart = 'women'
-    elsif type_name contains 'чол'
+    elsif type_name contains 'kid'
+      assign chart = 'kids'
+    elsif type_name contains 'чол' or type_name contains 'men'
       assign chart = 'men'
     elsif type_name contains 'діт'
       assign chart = 'kids'
@@ -35,7 +37,10 @@
   if review_count > 0
     assign rating = rating_sum | times: 1.0 | divided_by: review_count | round: 1
   endif
-  assign rating_text = rating | append: '' | replace: '.0', '' | replace: '.', ','
+  assign rating_text = rating | append: '' | replace: '.0', ''
+  if request.locale.iso_code == 'uk'
+    assign rating_text = rating_text | replace: '.', ','
+  endif
 -%}
 <div class="w" data-product data-section="{{ section.id }}" data-url="{{ product.url }}">
   {% render 'breadcrumbs', title: product.title, parent: collection %}

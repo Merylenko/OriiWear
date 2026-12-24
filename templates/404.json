@@ -58,7 +58,10 @@
         "kids",
         "jewelry"
       ],
-      "settings": {}
+      "settings": {
+        "title": "Категорії",
+        "link_label": "Весь каталог"
+      }
     }
   },
   "order": [

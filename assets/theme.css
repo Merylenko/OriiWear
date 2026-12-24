@@ -494,3 +494,12 @@ span.mtf{aspect-ratio:4/3}
 .r .tabs a.todo{min-height:32px;align-self:center;padding-inline:4px}
 .r .chip.todo:not(.cat):not(.cempty):not(.card):not(.promo){border-color:#141414;border-radius:999px;box-shadow:none}
 .r .card.todo,.r .cempty.todo,.r .promo.todo{background:#FFDD33;border-color:#141414}
+
+/* Перемикач мови */
+.lng{margin:0}.lngr{gap:0}
+.lngh{display:flex;align-items:center;margin-right:4px}
+.lngb{display:inline-grid;place-items:center;min-width:36px;min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;color:#5F554F;cursor:pointer}
+.lngb.on{color:#141414;font-weight:600;cursor:default;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+button.lngb:hover{color:#812800}
+.lngm{display:none;padding-top:16px}
+@media (max-width:860px){.lngh{display:none}.lngm{display:block}.lngm .lngb{min-width:48px;font-size:16px}}
