@@ -205,7 +205,13 @@
     "title": "Opening soon",
     "label": "Password",
     "enter": "Enter",
-    "error": "Wrong password. Please try again."
+    "error": "Wrong password. Please try again.",
+    "text": "Vyshyvankas and jewelry from all over Ukraine. Leave your email and we’ll write as soon as we open.",
+    "email": "Your email",
+    "notify": "Tell me when you open",
+    "thanks": "Thank you! We’ll write when we open.",
+    "note": "One email about the opening. Unsubscribe any time.",
+    "have": "I have a password"
   },
   "gift_card": {
     "title": "Gift card",
@@ -381,5 +387,59 @@
     "md": "Moldova",
     "il": "Israel",
     "au": "Australia"
+  },
+  "seo": {
+    "home": {
+      "title": "Ukrainian vyshyvankas and jewelry · ORIЇ",
+      "text": "Vyshyvankas from across Ukraine: Hutsul, Podillia, Poltava, Bukovyna. Linen and cotton, delivery to the EU, USA and Canada, 14-day exchange."
+    },
+    "all": {
+      "title": "Vyshyvanka catalog",
+      "text": "All ORIЇ vyshyvankas: choose by region, embroidery color and price. Every product page names the fabric and the region the pattern comes from."
+    },
+    "women": {
+      "title": "Women’s vyshyvankas, embroidered dresses and skirts",
+      "text": "Women’s embroidered shirts from the Carpathians and other regions of Ukraine. Linen and cotton, traditional patterns. 14 days to exchange."
+    },
+    "men": {
+      "title": "Men’s vyshyvankas in linen and cotton",
+      "text": "Men’s embroidered shirts, keptars and vests. Geometric patterns from different regions of Ukraine, size chart, 14 days to exchange."
+    },
+    "kids": {
+      "title": "Kids’ vyshyvankas for girls and boys",
+      "text": "Embroidered shirts and dresses for kids: for kindergarten, school and family holidays. Size chart by height, 14 days to exchange."
+    },
+    "jewelry": {
+      "title": "Gerdans, sylyankas and beaded jewelry",
+      "text": "Ukrainian beaded jewelry: gerdans and sylyankas. To wear with a vyshyvanka or every day."
+    },
+    "accessories": {
+      "title": "Woven belts and vyshyvanka accessories",
+      "text": "Woven belts and other pieces that complete a vyshyvanka look."
+    },
+    "novynky": {
+      "title": "New vyshyvankas",
+      "text": "The latest vyshyvankas and jewelry at ORIЇ."
+    },
+    "sale": {
+      "title": "Vyshyvankas on sale",
+      "text": "ORIЇ vyshyvankas and jewelry at a lower price. 14 days to exchange or return."
+    },
+    "region": {
+      "title": "Vyshyvankas: {{ region }}",
+      "text": "{{ region }}: vyshyvankas with the patterns of this region. Motif names, colors, techniques and pieces you can order online."
+    },
+    "collection": {
+      "text": "{{ title }} at ORIЇ: embroidery from different regions of Ukraine. Fabric, technique and region are listed for every piece."
+    },
+    "pages": {
+      "about": "ORIЇ brings together vyshyvankas and jewelry from different regions of Ukraine and tells you where each pattern comes from.",
+      "contact": "How to reach ORIЇ: messengers, phone, email. We help with sizes, orders and returns.",
+      "delivery": "Vyshyvanka delivery with Nova Poshta: 1–3 days in Ukraine, 5–14 days abroad. Pay by card, Apple Pay, Google Pay or cash on delivery.",
+      "returns": "Exchange or return a vyshyvanka within 14 days: conditions, steps and who pays for shipping.",
+      "sizes": "Vyshyvanka size chart for women, men and kids. How to measure and what to choose between two sizes.",
+      "faq": "How to wash, dry and iron a vyshyvanka, how to choose a size, how linen differs from cotton and cross-stitch from nyzynka.",
+      "lookbook": "Complete vyshyvanka looks: what to wear with a shirt, belt and jewelry on holidays and every day."
+    }
   }
 }

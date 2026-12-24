@@ -1,6 +1,65 @@
+{%- comment -%}
+  Заголовок, опис і картка для соцмереж. Те, що вписано в адмінці в полі «Пошукова видача», має перевагу;
+  якщо поле порожнє, текст береться з перекладів теми (seo.*).
+{%- endcomment -%}
 {%- liquid
-  assign og_title = page_title | default: shop.name
-  assign og_desc = page_description | default: shop.description | default: shop.name
+  assign brand = settings.logo_text | default: shop.name
+  assign title = page_title | replace: shop.name, brand
+  assign desc = page_description
+  assign hide = false
+  assign own = false
+  case request.page_type
+    when 'index'
+      if page_title == shop.name
+        assign title = 'seo.home.title' | t
+        assign own = true
+      endif
+      if desc == blank
+        assign desc = 'seo.home.text' | t
+      endif
+    when 'collection'
+      assign h = '|' | append: collection.handle | append: '|'
+      if collection.handle == 'all'
+        assign title = 'seo.all.title' | t
+        if desc == blank
+          assign desc = 'seo.all.text' | t
+        endif
+      elsif '|women|men|kids|jewelry|accessories|novynky|sale|' contains h
+        assign key = 'seo.' | append: collection.handle
+        if page_title == collection.title
+          assign title_key = key | append: '.title'
+          assign title = title_key | t
+        endif
+        if desc == blank
+          assign text_key = key | append: '.text'
+          assign desc = text_key | t
+        endif
+      elsif '|hutsulshchyna|boikivshchyna|zakarpattia|bukovyna|poltavshchyna|podillia|pokuttia|kharkivshchyna|luhanshchyna|zaporizhzhia|dnipropetrovshchyna|' contains h
+        if page_title == collection.title
+          assign title = 'seo.region.title' | t: region: collection.title
+        endif
+        if desc == blank
+          assign desc = 'seo.region.text' | t: region: collection.title
+        endif
+      elsif desc == blank
+        assign desc = 'seo.collection.text' | t: title: collection.title
+      endif
+      if collection.all_products_count == 0
+        assign hide = true
+      endif
+    when 'page'
+      assign h = '|' | append: page.handle | append: '|'
+      if desc == blank and '|about|contact|contacts|delivery|returns|sizes|faq|lookbook|' contains h
+        assign text_key = 'seo.pages.' | append: page.handle | replace: 'contacts', 'contact'
+        assign desc = text_key | t
+      endif
+      if page.handle == 'favorites'
+        assign hide = true
+      endif
+    when 'search', 'cart', '404'
+      assign hide = true
+  endcase
+  assign desc = desc | strip_html | strip | truncate: 160, '…'
   assign og_image = page_image | default: settings.share_image
   assign og_type = 'website'
   if request.page_type == 'product'
@@ -10,20 +69,48 @@
   endif
 -%}
 <title>
-  {{- page_title -}}
+  {{- title -}}
   {%- if current_tags %} · {{ current_tags | join: ', ' }}{% endif -%}
   {%- if current_page != 1 %} · {{ 'general.page' | t: current: current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} · {{ shop.name }}{% endunless -%}
+  {%- unless own or title contains brand %} · {{ brand }}{% endunless -%}
 </title>
-{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+{% if desc != blank %}<meta name="description" content="{{ desc | escape_once }}">{% endif %}
+{% if hide %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="canonical" href="{{ canonical_url }}">
-<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:site_name" content="{{ brand | escape }}">
+<meta property="og:locale" content="{% if request.locale.iso_code == 'uk' %}uk_UA{% else %}en_US{% endif %}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:title" content="{{ title | escape_once }}">
 <meta property="og:type" content="{{ og_type }}">
-<meta property="og:description" content="{{ og_desc | escape }}">
+<meta property="og:description" content="{{ desc | default: brand | escape_once }}">
 {% if og_image %}
   <meta property="og:image" content="https:{{ og_image | image_url: width: 1200 }}">
   <meta property="og:image:width" content="1200">
+{% else %}
+  <meta property="og:image" content="https:{{ 'hero-default.jpg' | asset_url }}">
 {% endif %}
 <meta name="twitter:card" content="summary_large_image">
+{% if request.page_type == 'index' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": {{ shop.url | append: '#org' | json }}, "name": {{ brand | json }}, "url": {{ shop.url | json }}{% if settings.email != blank %}, "email": {{ settings.email | json }}{% endif %}{% if settings.phone != blank %}, "telephone": {{ settings.phone | json }}{% endif %}{% if settings.instagram != blank %}, "sameAs": [{{ settings.instagram | json }}]{% endif %} },
+    { "@type": "WebSite", "name": {{ brand | json }}, "url": {{ shop.url | json }}, "inLanguage": {{ request.locale.iso_code | json }}, "publisher": { "@id": {{ shop.url | append: '#org' | json }} } }
+  ]
+}
+</script>
+{% elsif request.page_type == 'product' or request.page_type == 'collection' and collection.handle != 'all' %}
+{%- if request.page_type == 'product' %}{% assign crumb = product %}{% else %}{% assign crumb = collection %}{% endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ 'general.home' | t | json }}, "item": {{ shop.url | append: routes.root_url | json }} },
+    { "@type": "ListItem", "position": 2, "name": {{ 'general.catalog' | t | json }}, "item": {{ shop.url | append: routes.all_products_collection_url | json }} },
+    { "@type": "ListItem", "position": 3, "name": {{ crumb.title | json }}, "item": {{ shop.url | append: crumb.url | json }} }
+  ]
+}
+</script>
+{% endif %}

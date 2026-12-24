@@ -148,6 +148,7 @@
       </div>
 
       <div data-part="results">
+        {%- if collection.products.size > 0 and embedded != true %}<h2 class="vh">{{ 'search.products' | t }}</h2>{% endif -%}
         {%- if collection.products.size > 0 -%}
           <div class="g3 k2 cgrid" data-grid>
             {%- for product in collection.products -%}
