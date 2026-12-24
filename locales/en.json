@@ -136,7 +136,11 @@
     "price": "Price, {{ currency }}",
     "price_min": "Lowest price",
     "price_max": "Highest price",
-    "price_chip": "Price: {{ from }}–{{ to }}"
+    "price_chip": "Price: {{ from }}–{{ to }}",
+    "filter_region": "Embroidery region",
+    "filter_color": "Color",
+    "filter_size": "Size",
+    "filter_fabric": "Fabric"
   },
   "sections": {
     "rail_prev": "Previous sections",

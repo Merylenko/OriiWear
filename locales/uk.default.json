@@ -146,7 +146,11 @@
     "price": "Ціна, {{ currency }}",
     "price_min": "Найнижча ціна",
     "price_max": "Найвища ціна",
-    "price_chip": "Ціна: {{ from }}–{{ to }}"
+    "price_chip": "Ціна: {{ from }}–{{ to }}",
+    "filter_region": "Регіон вишивки",
+    "filter_color": "Колір",
+    "filter_size": "Розмір",
+    "filter_fabric": "Тканина"
   },
   "sections": {
     "rail_prev": "Попередні розділи",

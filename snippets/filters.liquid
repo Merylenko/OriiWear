@@ -32,7 +32,7 @@
           </div>
         </div>
       {%- else -%}
-        <legend>{{ filter.label | escape }}</legend>
+        <legend>{% render 'filter-label', filter: filter %}</legend>
         {%- assign tiles = false -%}
         {%- if filter.param_name contains 'filter.v.option' or filter.presentation == 'swatch' %}{% assign tiles = true %}{% endif -%}
         <div class="{% if tiles %}row wrap g8{% endif %}">

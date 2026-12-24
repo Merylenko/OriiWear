@@ -1,0 +1,8 @@
+{%- comment -%} Назва фільтра мовою сторінки. Параметри: filter {%- endcomment -%}
+{%- case filter.label -%}
+  {%- when 'Регіон вишивки' -%}{{ 'collection.filter_region' | t }}
+  {%- when 'Колір' -%}{{ 'collection.filter_color' | t }}
+  {%- when 'Розмір' -%}{{ 'collection.filter_size' | t }}
+  {%- when 'Тканина' -%}{{ 'collection.filter_fabric' | t }}
+  {%- else -%}{{ filter.label | escape }}
+{%- endcase -%}
